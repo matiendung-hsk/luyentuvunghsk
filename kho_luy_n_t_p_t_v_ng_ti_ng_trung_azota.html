@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kho Luyện Tập Từ Vựng Tiếng Trung — Azota</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <button id="menuToggleBtn" type="button" aria-label="Mở danh sách bài học"
+          class="lg:hidden p-2 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-100">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+        <div class="w-9 h-9 rounded-xl bg-rose-600 text-white flex items-center justify-center font-bold text-lg shrink-0">
+          汉
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-base sm:text-lg font-bold text-slate-900 truncate">Luyện Tập Từ Vựng Tiếng Trung</h1>
+          <p class="text-xs text-slate-500 truncate hidden sm:block">Chọn bài học bên trái để làm bài trực tiếp qua Azota</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="openAddModalBtn" type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-900 text-white text-xs sm:text-sm font-medium hover:bg-slate-800 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+          </svg>
+          <span>Thêm bài thử</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Layout -->
+  <div class="max-w-7xl w-full mx-auto flex-1 flex relative">
+
+    <!-- Mobile Backdrop -->
+    <div id="sidebarBackdrop" class="fixed inset-0 bg-slate-900/40 z-30 hidden lg:hidden"></div>
+
+    <!-- Sidebar -->
+    <aside id="sidebar"
+      class="fixed lg:static inset-y-0 left-0 z-40 w-80 max-w-[85vw] bg-white border-r border-slate-200 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200">
+      <div class="p-4 border-b border-slate-100 space-y-3">
+        <div class="flex items-center justify-between lg:hidden">
+          <span class="font-semibold text-sm text-slate-700">Danh sách bài học</span>
+          <button id="closeSidebarBtn" type="button" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="relative">
+          <input id="searchInput" type="text" placeholder="Tìm bài học..."
+            class="w-full pl-9 pr-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-rose-500 focus:bg-white" />
+          <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z"/>
+          </svg>
+        </div>
+
+        <div id="levelFilters" class="flex flex-wrap gap-1.5"></div>
+      </div>
+
+      <div id="lessonList" class="flex-1 overflow-y-auto p-3 space-y-2"></div>
+
+      <div class="p-3 border-t border-slate-100 text-xs text-slate-500 bg-slate-50/70">
+        Mỗi bài mới trên Azota chỉ cần dán link <code class="px-1 py-0.5 bg-slate-200/70 rounded text-slate-700">azota.vn/de-thi/...</code> vào mảng <code class="px-1 py-0.5 bg-slate-200/70 rounded text-slate-700">LESSONS</code>.
+      </div>
+    </aside>
+
+    <!-- Content Area -->
+    <main class="flex-1 min-w-0 p-4 sm:p-6 flex flex-col gap-4">
+      <!-- Active Lesson Bar -->
+      <div class="bg-white rounded-xl border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 mb-1">
+            <span id="activeLevelBadge" class="px-2 py-0.5 text-xs font-semibold rounded-md bg-rose-50 text-rose-700 border border-rose-200">HSK 1</span>
+            <span id="activeCountBadge" class="text-xs text-slate-500">90 câu trắc nghiệm</span>
+          </div>
+          <h2 id="activeTitle" class="text-base sm:text-lg font-bold text-slate-900 truncate">Từ vựng Bài 3.1 (HSK 1)</h2>
+          <p id="activeDesc" class="text-xs sm:text-sm text-slate-500 truncate">30 từ vựng × 3 phần: Hán → Việt, Việt → Hán, Hán → Pinyin</p>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="reloadFrameBtn" type="button"
+            class="px-3 py-2 rounded-lg border border-slate-200 text-xs sm:text-sm font-medium text-slate-700 hover:bg-slate-50 transition">
+            Tải lại đề
+          </button>
+          <a id="openExternalLink" href="https://azota.vn/de-thi/oneooj" target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-rose-600 text-white text-xs sm:text-sm font-medium hover:bg-rose-700 transition">
+            <span>Mở trên Azota</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M14 3h7v7m0-7L10 14"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Azota Iframe Container -->
+      <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden flex-1 flex flex-col">
+        <iframe id="azotaFrame"
+          src="https://azota.vn/de-thi/oneooj"
+          title="TuVungBai3.1Hsk1"
+          class="w-full flex-1 min-h-[760px] border-0"
+          allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture"
+          allowfullscreen>
+        </iframe>
+      </div>
+    </main>
+  </div>
+
+  <!-- Add Lesson Modal (for quick testing in browser) -->
+  <div id="addModal" class="fixed inset-0 z-50 bg-slate-900/50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-xl border border-slate-200 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-slate-900">Thêm bài Azota (lưu tạm trên trình duyệt)</h3>
+        <button id="closeModalBtn" type="button" class="p-1 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <form id="addLessonForm" class="space-y-3">
+        <div>
+          <label class="block text-xs font-medium text-slate-700 mb-1">Tên bài học</label>
+          <input id="newTitle" type="text" required placeholder="VD: Từ vựng Bài 4 (HSK 1)"
+            class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-rose-500" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-slate-700 mb-1">Cấp độ</label>
+            <input id="newLevel" type="text" value="HSK 1" required
+              class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-rose-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-700 mb-1">Số câu</label>
+            <input id="newCount" type="number" min="1" value="60" required
+              class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-rose-500" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-700 mb-1">Link đề Azota</label>
+          <input id="newUrl" type="url" required placeholder="https://azota.vn/de-thi/..."
+            class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-rose-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-700 mb-1">Mô tả ngắn</label>
+          <input id="newDesc" type="text" placeholder="VD: 20 từ vựng chủ đề gia đình"
+            class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-rose-500" />
+        </div>
+
+        <p id="formError" class="text-xs text-rose-600 hidden"></p>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button id="cancelModalBtn" type="button"
+            class="px-4 py-2 rounded-lg border border-slate-200 text-sm font-medium text-slate-700 hover:bg-slate-50">
+            Hủy
+          </button>
+          <button type="submit"
+            class="px-4 py-2 rounded-lg bg-rose-600 text-white text-sm font-medium hover:bg-rose-700">
+            Thêm bài
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // KHI CÓ ĐỀ AZOTA MỚI, BẠN CHỈ CẦN THÊM 1 MỤC VÀO DANH SÁCH LESSONS BÊN DƯỚI
+    // =========================================================================
+    const LESSONS = [
+      {
+        id: "hsk1-bai-3-1",
+        level: "HSK 1",
+        title: "Từ vựng Bài 3.1 (HSK 1)",
+        desc: "30 từ vựng × 3 phần: Hán → Việt, Việt → Hán, Hán → Pinyin",
+        count: 90,
+        azotaUrl: "https://azota.vn/de-thi/oneooj"
+      }
+      // Ví dụ thêm bài mới:
+      // ,{
+      //   id: "hsk1-bai-3-2",
+      //   level: "HSK 1",
+      //   title: "Từ vựng Bài 3.2 (HSK 1)",
+      //   desc: "25 từ vựng chủ đề thời gian và địa điểm",
+      //   count: 75,
+      //   azotaUrl: "https://azota.vn/de-thi/MA_DE_CUA_BAN"
+      // }
+    ];
+
+    const STORAGE_KEY = "azota_chinese_custom_lessons_v1";
+
+    function loadCustomLessons() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveCustomLessons(items) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+      } catch (e) {
+        // Ignore storage errors in restricted environments
+      }
+    }
+
+    let customLessons = loadCustomLessons();
+    let allLessons = [...LESSONS, ...customLessons];
+    let activeId = allLessons[0]?.id || "";
+    let selectedLevel = "Tất cả";
+    let searchQuery = "";
+
+    const sidebar = document.getElementById("sidebar");
+    const sidebarBackdrop = document.getElementById("sidebarBackdrop");
+    const menuToggleBtn = document.getElementById("menuToggleBtn");
+    const closeSidebarBtn = document.getElementById("closeSidebarBtn");
+    const searchInput = document.getElementById("searchInput");
+    const levelFilters = document.getElementById("levelFilters");
+    const lessonList = document.getElementById("lessonList");
+    const activeLevelBadge = document.getElementById("activeLevelBadge");
+    const activeCountBadge = document.getElementById("activeCountBadge");
+    const activeTitle = document.getElementById("activeTitle");
+    const activeDesc = document.getElementById("activeDesc");
+    const openExternalLink = document.getElementById("openExternalLink");
+    const reloadFrameBtn = document.getElementById("reloadFrameBtn");
+    const azotaFrame = document.getElementById("azotaFrame");
+
+    const addModal = document.getElementById("addModal");
+    const openAddModalBtn = document.getElementById("openAddModalBtn");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+    const cancelModalBtn = document.getElementById("cancelModalBtn");
+    const addLessonForm = document.getElementById("addLessonForm");
+    const formError = document.getElementById("formError");
+
+    function openSidebar() {
+      sidebar.classList.remove("-translate-x-full");
+      sidebarBackdrop.classList.remove("hidden");
+    }
+
+    function closeSidebar() {
+      sidebar.classList.add("-translate-x-full");
+      sidebarBackdrop.classList.add("hidden");
+    }
+
+    function renderFilters() {
+      const levels = ["Tất cả", ...new Set(allLessons.map(l => l.level))];
+      levelFilters.innerHTML = levels.map(lvl => {
+        const active = lvl === selectedLevel;
+        return `<button type="button" data-level="${lvl}"
+          class="px-2.5 py-1 rounded-md text-xs font-medium transition ${
+            active
+              ? "bg-rose-600 text-white"
+              : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+          }">${lvl}</button>`;
+      }).join("");
+    }
+
+    function renderLessons() {
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = allLessons.filter(l => {
+        const matchLevel = selectedLevel === "Tất cả" || l.level === selectedLevel;
+        const matchText = !q || l.title.toLowerCase().includes(q) || (l.desc || "").toLowerCase().includes(q);
+        return matchLevel && matchText;
+      });
+
+      if (filtered.length === 0) {
+        lessonList.innerHTML = `<p class="text-xs text-slate-400 text-center py-8">Không tìm thấy bài học phù hợp.</p>`;
+        return;
+      }
+
+      lessonList.innerHTML = filtered.map(l => {
+        const isActive = l.id === activeId;
+        return `
+          <button type="button" data-id="${l.id}"
+            class="w-full text-left p-3 rounded-xl border transition ${
+              isActive
+                ? "bg-rose-50/80 border-rose-300 shadow-sm"
+                : "bg-white border-slate-200 hover:border-slate-300 hover:bg-slate-50"
+            }">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-700">${l.level}</span>
+              <span class="text-[11px] text-slate-500">${l.count} câu</span>
+            </div>
+            <div class="font-semibold text-sm ${isActive ? "text-rose-900" : "text-slate-900"}">${l.title}</div>
+            ${l.desc ? `<div class="text-xs text-slate-500 mt-0.5 line-clamp-2">${l.desc}</div>` : ""}
+          </button>
+        `;
+      }).join("");
+    }
+
+    function selectLesson(id) {
+      const lesson = allLessons.find(l => l.id === id);
+      if (!lesson) return;
+      activeId = id;
+      activeLevelBadge.textContent = lesson.level;
+      activeCountBadge.textContent = `${lesson.count} câu trắc nghiệm`;
+      activeTitle.textContent = lesson.title;
+      activeDesc.textContent = lesson.desc || "";
+      openExternalLink.href = lesson.azotaUrl;
+      azotaFrame.src = lesson.azotaUrl;
+      azotaFrame.title = lesson.title;
+      renderLessons();
+      closeSidebar();
+    }
+
+    menuToggleBtn.addEventListener("click", openSidebar);
+    closeSidebarBtn.addEventListener("click", closeSidebar);
+    sidebarBackdrop.addEventListener("click", closeSidebar);
+
+    searchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderLessons();
+    });
+
+    levelFilters.addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-level]");
+      if (!btn) return;
+      selectedLevel = btn.dataset.level;
+      renderFilters();
+      renderLessons();
+    });
+
+    lessonList.addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-id]");
+      if (!btn) return;
+      selectLesson(btn.dataset.id);
+    });
+
+    reloadFrameBtn.addEventListener("click", () => {
+      const current = azotaFrame.src;
+      azotaFrame.src = "";
+      setTimeout(() => { azotaFrame.src = current; }, 50);
+    });
+
+    function openModal() {
+      formError.classList.add("hidden");
+      addModal.classList.remove("hidden");
+      addModal.classList.add("flex");
+    }
+
+    function closeModal() {
+      addModal.classList.add("hidden");
+      addModal.classList.remove("flex");
+    }
+
+    openAddModalBtn.addEventListener("click", openModal);
+    closeModalBtn.addEventListener("click", closeModal);
+    cancelModalBtn.addEventListener("click", closeModal);
+
+    addLessonForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const title = document.getElementById("newTitle").value.trim();
+      const level = document.getElementById("newLevel").value.trim() || "HSK 1";
+      const count = parseInt(document.getElementById("newCount").value, 10) || 60;
+      const azotaUrl = document.getElementById("newUrl").value.trim();
+      const desc = document.getElementById("newDesc").value.trim();
+
+      if (!azotaUrl.startsWith("https://")) {
+        formError.textContent = "Link Azota phải bắt đầu bằng https://";
+        formError.classList.remove("hidden");
+        return;
+      }
+
+      const newLesson = {
+        id: "custom-" + Date.now(),
+        level,
+        title,
+        desc,
+        count,
+        azotaUrl
+      };
+
+      customLessons.push(newLesson);
+      saveCustomLessons(customLessons);
+      allLessons = [...LESSONS, ...customLessons];
+      renderFilters();
+      selectLesson(newLesson.id);
+      addLessonForm.reset();
+      document.getElementById("newLevel").value = "HSK 1";
+      document.getElementById("newCount").value = "60";
+      closeModal();
+    });
+
+    renderFilters();
+    renderLessons();
+  </script>
+</body>
+</html>
