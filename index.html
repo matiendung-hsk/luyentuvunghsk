@@ -3,38 +3,96 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kho Luyện Tập Từ Vựng Tiếng Trung — Azota</title>
+  <title>Kho Luyện Tập Từ Vựng Tiếng Trung — Ma Tiến Dũng</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif:wght@600;700&display=swap');
     body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    .font-academic { font-family: 'Noto Serif', Georgia, serif; }
+
+    .ocean-header {
+      background: linear-gradient(120deg, #032541 0%, #074f6e 35%, #0c7b93 70%, #14a0a8 100%);
+      background-size: 200% 200%;
+      animation: oceanShift 12s ease infinite;
+    }
+    @keyframes oceanShift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+    @keyframes floatBob {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-5px) rotate(4deg); }
+    }
+    @keyframes swimAcross {
+      0% { transform: translateX(-8px) translateY(0px); }
+      50% { transform: translateX(8px) translateY(-4px); }
+      100% { transform: translateX(-8px) translateY(0px); }
+    }
+    @keyframes bubbleRise {
+      0% { transform: translateY(14px) scale(0.8); opacity: 0; }
+      30% { opacity: 0.75; }
+      100% { transform: translateY(-28px) scale(1.15); opacity: 0; }
+    }
+    .animate-bob { display: inline-block; animation: floatBob 3.2s ease-in-out infinite; }
+    .animate-swim { display: inline-block; animation: swimAcross 4.5s ease-in-out infinite; }
+    .animate-bubble-1 { animation: bubbleRise 4.2s ease-in infinite; }
+    .animate-bubble-2 { animation: bubbleRise 5.4s ease-in 1.3s infinite; }
+    .animate-bubble-3 { animation: bubbleRise 3.8s ease-in 2.2s infinite; }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
+<body class="bg-[#F7F6F2] text-slate-900 min-h-screen flex flex-col">
 
   <!-- Header -->
-  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-3 min-w-0">
+  <header class="ocean-header text-white border-b-2 border-cyan-300/60 sticky top-0 z-30 shadow-md overflow-hidden">
+    <!-- Floating Ocean Bubbles & Cute Stickers (decorative) -->
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden select-none">
+      <span class="absolute left-[18%] bottom-1 text-sm opacity-60 animate-bubble-1">🫧</span>
+      <span class="absolute left-[46%] bottom-0 text-xs opacity-50 animate-bubble-2">🫧</span>
+      <span class="absolute right-[24%] bottom-1 text-sm opacity-60 animate-bubble-3">🫧</span>
+      <span class="hidden sm:inline-block absolute left-[56%] top-2 text-lg opacity-80 animate-swim">🐠</span>
+      <span class="hidden lg:inline-block absolute right-[32%] bottom-1.5 text-base opacity-80 animate-bob">🐙</span>
+    </div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3.5 min-w-0">
         <button id="menuToggleBtn" type="button" aria-label="Mở danh sách bài học"
-          class="lg:hidden p-2 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-100">
+          class="lg:hidden p-2 rounded-lg border border-white/25 text-white hover:bg-white/15">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
           </svg>
         </button>
-        <div class="w-9 h-9 rounded-xl bg-rose-600 text-white flex items-center justify-center font-bold text-lg shrink-0">
+
+        <!-- Chinese Seal Emblem -->
+        <div class="w-10 h-10 rounded-xl bg-[#A61B1B] border border-amber-300/80 text-amber-50 flex items-center justify-center font-academic font-bold text-xl shrink-0 shadow-md animate-bob">
           汉
         </div>
+
         <div class="min-w-0">
-          <h1 class="text-base sm:text-lg font-bold text-slate-900 truncate">Luyện Tập Từ Vựng Tiếng Trung</h1>
-          <p class="text-xs text-slate-500 truncate hidden sm:block">Chọn bài học bên trái để làm bài trực tiếp qua Azota</p>
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="font-academic text-base sm:text-lg font-bold text-white tracking-tight truncate">
+              Luyện Tập Từ Vựng Tiếng Trung
+            </h1>
+            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-cyan-950/45 text-cyan-100 border border-cyan-300/45 shrink-0 backdrop-blur-sm">
+              <span class="animate-bob">🐳</span>
+              <span>Ma Tiến Dũng</span>
+            </span>
+          </div>
+          <p class="text-xs text-cyan-100/90 truncate hidden sm:block mt-0.5">
+            Kho bài tập HSK tương tác · Chọn bài học bên trái để luyện tập trực tiếp qua Azota
+          </p>
         </div>
       </div>
 
-      <div class="flex items-center gap-2 shrink-0">
+      <div class="flex items-center gap-3 shrink-0">
+        <div class="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-cyan-950/35 border border-cyan-200/30 text-xs text-cyan-50 font-medium backdrop-blur-sm">
+          <span class="animate-swim">🐡</span>
+          <span>Chúc các bạn học vui vẻ!</span>
+          <span class="animate-bob">✨</span>
+        </div>
+
         <button id="openAddModalBtn" type="button"
-          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-900 text-white text-xs sm:text-sm font-medium hover:bg-slate-800 transition">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-amber-300 text-[#032541] text-xs sm:text-sm font-semibold hover:bg-amber-200 transition shadow-sm">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
           </svg>
           <span>Thêm bài thử</span>
@@ -47,14 +105,14 @@
   <div class="max-w-7xl w-full mx-auto flex-1 flex relative">
 
     <!-- Mobile Backdrop -->
-    <div id="sidebarBackdrop" class="fixed inset-0 bg-slate-900/40 z-30 hidden lg:hidden"></div>
+    <div id="sidebarBackdrop" class="fixed inset-0 bg-slate-900/45 z-30 hidden lg:hidden"></div>
 
     <!-- Sidebar -->
     <aside id="sidebar"
-      class="fixed lg:static inset-y-0 left-0 z-40 w-80 max-w-[85vw] bg-white border-r border-slate-200 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200">
-      <div class="p-4 border-b border-slate-100 space-y-3">
+      class="fixed lg:static inset-y-0 left-0 z-40 w-80 max-w-[85vw] bg-white border-r border-[#E5E2D9] flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200">
+      <div class="p-4 border-b border-[#EFECE4] space-y-3">
         <div class="flex items-center justify-between lg:hidden">
-          <span class="font-semibold text-sm text-slate-700">Danh sách bài học</span>
+          <span class="font-academic font-semibold text-sm text-[#0F2744]">Danh sách bài học</span>
           <button id="closeSidebarBtn" type="button" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
@@ -64,7 +122,7 @@
 
         <div class="relative">
           <input id="searchInput" type="text" placeholder="Tìm bài học..."
-            class="w-full pl-9 pr-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-rose-500 focus:bg-white" />
+            class="w-full pl-9 pr-3 py-2 text-sm bg-[#F7F6F2] border border-[#E2DFD5] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#15355B] focus:bg-white" />
           <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z"/>
           </svg>
@@ -75,31 +133,34 @@
 
       <div id="lessonList" class="flex-1 overflow-y-auto p-3 space-y-2"></div>
 
-      <div class="p-3 border-t border-slate-100 text-xs text-slate-500 bg-slate-50/70">
-        Mỗi bài mới trên Azota chỉ cần dán link <code class="px-1 py-0.5 bg-slate-200/70 rounded text-slate-700">azota.vn/de-thi/...</code> vào mảng <code class="px-1 py-0.5 bg-slate-200/70 rounded text-slate-700">LESSONS</code>.
+      <div class="p-3.5 border-t border-[#EFECE4] text-xs text-slate-600 bg-[#FAF9F5] space-y-1">
+        <div class="font-medium text-[#0F2744] md:hidden">Chúc các bạn học vui vẻ!</div>
+        <div>
+          Thêm đề mới bằng cách dán link <code class="px-1 py-0.5 bg-slate-200/70 rounded text-slate-800">azota.vn/de-thi/...</code> vào mảng <code class="px-1 py-0.5 bg-slate-200/70 rounded text-slate-800">LESSONS</code>.
+        </div>
       </div>
     </aside>
 
     <!-- Content Area -->
     <main class="flex-1 min-w-0 p-4 sm:p-6 flex flex-col gap-4">
       <!-- Active Lesson Bar -->
-      <div class="bg-white rounded-xl border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+      <div class="bg-white rounded-xl border border-[#E5E2D9] p-4 flex flex-wrap items-center justify-between gap-3 shadow-sm">
         <div class="min-w-0">
           <div class="flex items-center gap-2 mb-1">
-            <span id="activeLevelBadge" class="px-2 py-0.5 text-xs font-semibold rounded-md bg-rose-50 text-rose-700 border border-rose-200">HSK 1</span>
-            <span id="activeCountBadge" class="text-xs text-slate-500">90 câu trắc nghiệm</span>
+            <span id="activeLevelBadge" class="px-2.5 py-0.5 text-xs font-semibold rounded-md bg-[#0F2744] text-amber-200">HSK 1</span>
+            <span id="activeCountBadge" class="text-xs font-medium text-slate-500">90 câu trắc nghiệm</span>
           </div>
-          <h2 id="activeTitle" class="text-base sm:text-lg font-bold text-slate-900 truncate">Từ vựng Bài 3.1 (HSK 1)</h2>
-          <p id="activeDesc" class="text-xs sm:text-sm text-slate-500 truncate">30 từ vựng × 3 phần: Hán → Việt, Việt → Hán, Hán → Pinyin</p>
+          <h2 id="activeTitle" class="font-academic text-base sm:text-lg font-bold text-[#0F2744] truncate">Từ vựng Bài 3.1 (HSK 1)</h2>
+          <p id="activeDesc" class="text-xs sm:text-sm text-slate-600 truncate">30 từ vựng × 3 phần: Hán → Việt, Việt → Hán, Hán → Pinyin</p>
         </div>
 
         <div class="flex items-center gap-2 shrink-0">
           <button id="reloadFrameBtn" type="button"
-            class="px-3 py-2 rounded-lg border border-slate-200 text-xs sm:text-sm font-medium text-slate-700 hover:bg-slate-50 transition">
+            class="px-3 py-2 rounded-lg border border-[#DCD8CC] text-xs sm:text-sm font-medium text-[#0F2744] hover:bg-[#F7F6F2] transition">
             Tải lại đề
           </button>
           <a id="openExternalLink" href="https://azota.vn/de-thi/oneooj" target="_blank" rel="noopener noreferrer"
-            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-rose-600 text-white text-xs sm:text-sm font-medium hover:bg-rose-700 transition">
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#A61B1B] text-white text-xs sm:text-sm font-medium hover:bg-[#8C1616] transition shadow-sm">
             <span>Mở trên Azota</span>
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M14 3h7v7m0-7L10 14"/>
@@ -109,7 +170,7 @@
       </div>
 
       <!-- Azota Iframe Container -->
-      <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden flex-1 flex flex-col">
+      <div class="bg-white rounded-xl border border-[#E5E2D9] shadow-sm overflow-hidden flex-1 flex flex-col">
         <iframe id="azotaFrame"
           src="https://azota.vn/de-thi/oneooj"
           title="TuVungBai3.1Hsk1"
@@ -123,9 +184,9 @@
 
   <!-- Add Lesson Modal (for quick testing in browser) -->
   <div id="addModal" class="fixed inset-0 z-50 bg-slate-900/50 hidden items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-xl border border-slate-200 space-y-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-xl border border-[#E5E2D9] space-y-4">
       <div class="flex items-center justify-between">
-        <h3 class="text-base font-bold text-slate-900">Thêm bài Azota (lưu tạm trên trình duyệt)</h3>
+        <h3 class="font-academic text-base font-bold text-[#0F2744]">Thêm bài Azota (lưu tạm trên trình duyệt)</h3>
         <button id="closeModalBtn" type="button" class="p-1 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
@@ -137,29 +198,29 @@
         <div>
           <label class="block text-xs font-medium text-slate-700 mb-1">Tên bài học</label>
           <input id="newTitle" type="text" required placeholder="VD: Từ vựng Bài 4 (HSK 1)"
-            class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-rose-500" />
+            class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#15355B]" />
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-medium text-slate-700 mb-1">Cấp độ</label>
             <input id="newLevel" type="text" value="HSK 1" required
-              class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-rose-500" />
+              class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#15355B]" />
           </div>
           <div>
             <label class="block text-xs font-medium text-slate-700 mb-1">Số câu</label>
             <input id="newCount" type="number" min="1" value="60" required
-              class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-rose-500" />
+              class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#15355B]" />
           </div>
         </div>
         <div>
           <label class="block text-xs font-medium text-slate-700 mb-1">Link đề Azota</label>
           <input id="newUrl" type="url" required placeholder="https://azota.vn/de-thi/..."
-            class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-rose-500" />
+            class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#15355B]" />
         </div>
         <div>
           <label class="block text-xs font-medium text-slate-700 mb-1">Mô tả ngắn</label>
           <input id="newDesc" type="text" placeholder="VD: 20 từ vựng chủ đề gia đình"
-            class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-rose-500" />
+            class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#15355B]" />
         </div>
 
         <p id="formError" class="text-xs text-rose-600 hidden"></p>
@@ -170,7 +231,7 @@
             Hủy
           </button>
           <button type="submit"
-            class="px-4 py-2 rounded-lg bg-rose-600 text-white text-sm font-medium hover:bg-rose-700">
+            class="px-4 py-2 rounded-lg bg-[#0F2744] text-white text-sm font-medium hover:bg-[#15355B]">
             Thêm bài
           </button>
         </div>
@@ -266,8 +327,8 @@
         return `<button type="button" data-level="${lvl}"
           class="px-2.5 py-1 rounded-md text-xs font-medium transition ${
             active
-              ? "bg-rose-600 text-white"
-              : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+              ? "bg-[#0F2744] text-amber-200"
+              : "bg-[#F2EFE8] text-slate-700 hover:bg-[#E7E3D8]"
           }">${lvl}</button>`;
       }).join("");
     }
@@ -291,14 +352,16 @@
           <button type="button" data-id="${l.id}"
             class="w-full text-left p-3 rounded-xl border transition ${
               isActive
-                ? "bg-rose-50/80 border-rose-300 shadow-sm"
-                : "bg-white border-slate-200 hover:border-slate-300 hover:bg-slate-50"
+                ? "bg-[#F4F7FB] border-[#15355B] shadow-sm"
+                : "bg-white border-[#E5E2D9] hover:border-slate-300 hover:bg-[#FAF9F5]"
             }">
             <div class="flex items-center justify-between gap-2 mb-1">
-              <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-700">${l.level}</span>
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded ${
+                isActive ? "bg-[#0F2744] text-amber-200" : "bg-[#F2EFE8] text-slate-700"
+              }">${l.level}</span>
               <span class="text-[11px] text-slate-500">${l.count} câu</span>
             </div>
-            <div class="font-semibold text-sm ${isActive ? "text-rose-900" : "text-slate-900"}">${l.title}</div>
+            <div class="font-semibold text-sm ${isActive ? "text-[#0F2744]" : "text-slate-900"}">${l.title}</div>
             ${l.desc ? `<div class="text-xs text-slate-500 mt-0.5 line-clamp-2">${l.desc}</div>` : ""}
           </button>
         `;
