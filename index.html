@@ -114,6 +114,11 @@
           <span>Luyện gõ 500 từ HSK 1</span>
           <span id="headerTypingBadge" class="ml-1 px-1.5 py-0.5 text-[11px] rounded-md bg-cyan-950/60 text-amber-200">0/500</span>
         </button>
+        <button id="tabDictationBtn" type="button"
+          class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition text-cyan-100 hover:bg-white/15 shrink-0">
+          <span>🎧</span>
+          <span>Nghe &amp; Gõ chính tả</span>
+        </button>
       </div>
     </div>
   </header>
@@ -282,6 +287,7 @@
           <thead>
             <tr class="bg-[#0F2744] text-white text-xs sm:text-sm">
               <th class="py-2.5 px-3 font-semibold w-12 text-center">STT</th>
+              <th class="py-2.5 px-2 font-semibold w-12 text-center">Nghe</th>
               <th id="thHanzi" class="py-2.5 px-3 font-semibold">Từ mới (Giản thể)</th>
               <th id="thPinyin" class="py-2.5 px-3 font-semibold">Phiên âm</th>
               <th class="py-2.5 px-3 font-semibold">Giải thích</th>
@@ -297,6 +303,116 @@
           <tbody id="typingTableBody" class="divide-y divide-slate-200 text-sm"></tbody>
         </table>
       </div>
+    </div>
+  </div>
+
+  <!-- VIEW 3: LISTENING & DICTATION -->
+  <div id="dictationView" class="hidden max-w-4xl w-full mx-auto flex-1 flex-col p-4 sm:p-6 gap-4">
+    <div class="bg-white rounded-xl border border-[#E5E2D9] p-4 sm:p-5 shadow-sm space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="font-academic text-base sm:text-lg font-bold text-[#0F2744]">
+            🎧 Nghe &amp; Gõ Chính Tả (HSK 1 — 500 Từ)
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
+            Nghe phát âm tiếng Trung chuẩn rồi gõ lại chữ Hán. Nhấn <kbd class="px-1.5 py-0.5 text-[11px] bg-slate-100 border border-slate-300 rounded">Enter</kbd> để kiểm tra hoặc sang câu tiếp theo.
+          </p>
+        </div>
+        <div class="text-right">
+          <div class="text-xs text-slate-500">Phiên hiện tại</div>
+          <div id="dictationScoreText" class="text-base font-bold text-emerald-700">Đúng: 0 / 0</div>
+        </div>
+      </div>
+
+      <!-- Controls -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 pt-1">
+        <div>
+          <label class="block text-[11px] font-semibold text-slate-500 mb-1">Chọn bài</label>
+          <select id="dictLessonSelect"
+            class="w-full px-2.5 py-2 text-xs sm:text-sm bg-[#F7F6F2] border border-[#E2DFD5] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#074f6e]"></select>
+        </div>
+        <div>
+          <label class="block text-[11px] font-semibold text-slate-500 mb-1">Nội dung nghe</label>
+          <select id="dictModeSelect"
+            class="w-full px-2.5 py-2 text-xs sm:text-sm bg-[#F7F6F2] border border-[#E2DFD5] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#074f6e]">
+            <option value="word">Từ đơn (50 từ)</option>
+            <option value="example">Câu ví dụ (50 câu)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-[11px] font-semibold text-slate-500 mb-1">Tốc độ đọc</label>
+          <select id="dictRateSelect"
+            class="w-full px-2.5 py-2 text-xs sm:text-sm bg-[#F7F6F2] border border-[#E2DFD5] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#074f6e]">
+            <option value="0.7">0.7x (Chậm dễ nghe)</option>
+            <option value="0.9" selected>0.9x (Vừa phải)</option>
+            <option value="1.0">1.0x (Tự nhiên)</option>
+          </select>
+        </div>
+        <div class="flex items-end gap-2">
+          <button id="dictShuffleBtn" type="button"
+            class="w-full px-3 py-2 rounded-lg border border-[#DCD8CC] bg-[#FAF9F5] text-xs sm:text-sm font-medium text-[#0F2744] hover:bg-[#EFECE4] transition">
+            🔀 Xáo trộn bài
+          </button>
+        </div>
+      </div>
+
+      <!-- Hint toggles -->
+      <div class="flex flex-wrap items-center gap-2 pt-1 border-t border-slate-100">
+        <button id="dictToggleMeaningBtn" type="button"
+          class="px-3 py-1.5 rounded-lg border text-xs font-medium transition bg-[#0F2744] text-amber-200 border-[#0F2744]">
+          💡 Hiện gợi ý nghĩa Việt
+        </button>
+        <button id="dictTogglePinyinBtn" type="button"
+          class="px-3 py-1.5 rounded-lg border text-xs font-medium transition border-slate-200 text-slate-700 hover:bg-slate-50">
+          🔤 Hiện gợi ý Pinyin
+        </button>
+        <span id="dictTtsWarning" class="hidden text-xs text-amber-700 bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-lg">
+          Trình duyệt này chưa hỗ trợ đọc giọng nói tự động.
+        </span>
+      </div>
+    </div>
+
+    <!-- Active Dictation Card -->
+    <div class="bg-white rounded-2xl border border-[#E5E2D9] p-5 sm:p-8 shadow-sm space-y-5">
+      <div class="flex items-center justify-between text-xs sm:text-sm text-slate-500">
+        <span id="dictIndexLabel" class="font-semibold text-[#0F2744]">Câu 1 / 50</span>
+        <span id="dictSttLabel">STT #1</span>
+      </div>
+
+      <div class="flex flex-col items-center text-center gap-3 py-2">
+        <button id="dictPlayBtn" type="button"
+          class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-[#074f6e] to-[#0c7b93] text-white font-semibold text-sm sm:text-base shadow-md hover:brightness-110 active:scale-[0.99] transition">
+          <span class="text-xl">🔊</span>
+          <span>Nghe phát âm tiếng Trung</span>
+        </button>
+
+        <div id="dictHintBox" class="space-y-1 min-h-[2.5rem] flex flex-col items-center justify-center">
+          <p id="dictMeaningHint" class="text-sm sm:text-base font-medium text-slate-700"></p>
+          <p id="dictPinyinHint" class="hidden text-sm text-[#074f6e] font-medium"></p>
+        </div>
+      </div>
+
+      <div class="max-w-lg mx-auto space-y-3">
+        <input id="dictInput" type="text" placeholder="Gõ chữ Hán bạn nghe được vào đây..."
+          class="w-full px-4 py-3 text-center text-lg sm:text-xl font-medium border-2 border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#074f6e] focus:border-[#074f6e]" />
+
+        <div class="flex items-center justify-center gap-2.5">
+          <button id="dictCheckBtn" type="button"
+            class="px-5 py-2.5 rounded-xl bg-[#0F2744] text-white text-sm font-semibold hover:bg-[#15355B] transition">
+            Kiểm tra (Enter)
+          </button>
+          <button id="dictPrevBtn" type="button"
+            class="px-4 py-2.5 rounded-xl border border-slate-200 text-sm font-medium text-slate-700 hover:bg-slate-50 transition">
+            ← Trước
+          </button>
+          <button id="dictNextBtn" type="button"
+            class="px-4 py-2.5 rounded-xl bg-amber-400 text-[#032541] text-sm font-semibold hover:bg-amber-300 transition">
+            Tiếp theo →
+          </button>
+        </div>
+      </div>
+
+      <div id="dictFeedback" class="hidden max-w-lg mx-auto rounded-xl p-4 border text-center space-y-1"></div>
     </div>
   </div>
 
@@ -403,37 +519,35 @@
     // -------------------------------------------------------------------------
     const tabAzotaBtn = document.getElementById("tabAzotaBtn");
     const tabTypingBtn = document.getElementById("tabTypingBtn");
+    const tabDictationBtn = document.getElementById("tabDictationBtn");
     const azotaView = document.getElementById("azotaView");
     const typingView = document.getElementById("typingView");
+    const dictationView = document.getElementById("dictationView");
     const menuToggleBtn = document.getElementById("menuToggleBtn");
     const openAddModalBtn = document.getElementById("openAddModalBtn");
 
     function switchMode(mode) {
-      if (mode === "azota") {
-        azotaView.classList.remove("hidden");
-        azotaView.classList.add("flex");
-        typingView.classList.add("hidden");
-        typingView.classList.remove("flex");
-        menuToggleBtn.classList.remove("invisible");
-        openAddModalBtn.classList.remove("hidden");
+      const activeCls = "inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition bg-white text-[#032541] shadow-sm shrink-0";
+      const idleCls = "inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition text-cyan-100 hover:bg-white/15 shrink-0";
 
-        tabAzotaBtn.className = "inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition bg-white text-[#032541] shadow-sm shrink-0";
-        tabTypingBtn.className = "inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition text-cyan-100 hover:bg-white/15 shrink-0";
-      } else {
-        azotaView.classList.add("hidden");
-        azotaView.classList.remove("flex");
-        typingView.classList.remove("hidden");
-        typingView.classList.add("flex");
-        menuToggleBtn.classList.add("invisible");
-        openAddModalBtn.classList.add("hidden");
+      azotaView.classList.toggle("hidden", mode !== "azota");
+      azotaView.classList.toggle("flex", mode === "azota");
+      typingView.classList.toggle("hidden", mode !== "typing");
+      typingView.classList.toggle("flex", mode === "typing");
+      dictationView.classList.toggle("hidden", mode !== "dictation");
+      dictationView.classList.toggle("flex", mode === "dictation");
 
-        tabTypingBtn.className = "inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition bg-white text-[#032541] shadow-sm shrink-0";
-        tabAzotaBtn.className = "inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition text-cyan-100 hover:bg-white/15 shrink-0";
-      }
+      menuToggleBtn.classList.toggle("invisible", mode !== "azota");
+      openAddModalBtn.classList.toggle("hidden", mode !== "azota");
+
+      tabAzotaBtn.className = mode === "azota" ? activeCls : idleCls;
+      tabTypingBtn.className = mode === "typing" ? activeCls : idleCls;
+      tabDictationBtn.className = mode === "dictation" ? activeCls : idleCls;
     }
 
     tabAzotaBtn.addEventListener("click", () => switchMode("azota"));
     tabTypingBtn.addEventListener("click", () => switchMode("typing"));
+    tabDictationBtn.addEventListener("click", () => switchMode("dictation"));
 
     // -------------------------------------------------------------------------
     // AZOTA LOGIC
@@ -811,6 +925,10 @@
         return `
           <tr class="${rowBg}" data-stt="${stt}">
             <td class="py-2.5 px-3 text-center text-xs font-semibold text-slate-500">${stt}</td>
+            <td class="py-2.5 px-2 text-center">
+              <button type="button" data-speak="${hanzi.replace(/"/g, "&quot;")}" title="Nghe phát âm từ mới"
+                class="p-1.5 rounded-lg hover:bg-cyan-50 text-[#074f6e] transition">🔊</button>
+            </td>
             <td class="py-2.5 px-3 font-semibold text-base text-[#0F2744] ${hideHanzi ? "hidden" : ""}">${hanzi}</td>
             <td class="py-2.5 px-3 text-slate-700 ${hidePinyin ? "hidden" : ""}">${pinyin}</td>
             <td class="py-2.5 px-3 text-slate-800">${meaning}</td>
@@ -946,10 +1064,238 @@
       renderTypingTable();
     });
 
+    // -------------------------------------------------------------------------
+    // TEXT-TO-SPEECH (zh-CN) & DICTATION MODE
+    // -------------------------------------------------------------------------
+    function speakChinese(text, rate = 0.9) {
+      if (!("speechSynthesis" in window)) return false;
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = "zh-CN";
+        utter.rate = rate;
+        const voices = window.speechSynthesis.getVoices();
+        const zhVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith("zh"));
+        if (zhVoice) utter.voice = zhVoice;
+        window.speechSynthesis.speak(utter);
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    typingTableBody.addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-speak]");
+      if (!btn) return;
+      speakChinese(btn.dataset.speak, 0.9);
+    });
+
+    const dictLessonSelect = document.getElementById("dictLessonSelect");
+    const dictModeSelect = document.getElementById("dictModeSelect");
+    const dictRateSelect = document.getElementById("dictRateSelect");
+    const dictShuffleBtn = document.getElementById("dictShuffleBtn");
+    const dictToggleMeaningBtn = document.getElementById("dictToggleMeaningBtn");
+    const dictTogglePinyinBtn = document.getElementById("dictTogglePinyinBtn");
+    const dictTtsWarning = document.getElementById("dictTtsWarning");
+    const dictScoreText = document.getElementById("dictationScoreText");
+    const dictIndexLabel = document.getElementById("dictIndexLabel");
+    const dictSttLabel = document.getElementById("dictSttLabel");
+    const dictPlayBtn = document.getElementById("dictPlayBtn");
+    const dictMeaningHint = document.getElementById("dictMeaningHint");
+    const dictPinyinHint = document.getElementById("dictPinyinHint");
+    const dictInput = document.getElementById("dictInput");
+    const dictCheckBtn = document.getElementById("dictCheckBtn");
+    const dictPrevBtn = document.getElementById("dictPrevBtn");
+    const dictNextBtn = document.getElementById("dictNextBtn");
+    const dictFeedback = document.getElementById("dictFeedback");
+
+    if (!("speechSynthesis" in window)) {
+      dictTtsWarning.classList.remove("hidden");
+    }
+
+    dictLessonSelect.innerHTML = HSK1_TYPING_LESSONS.map((l, idx) =>
+      `<option value="${idx}">${l.name}</option>`
+    ).join("");
+
+    let dictList = [...HSK1_TYPING_LESSONS[0].words];
+    let dictIdx = 0;
+    let dictShowMeaning = true;
+    let dictShowPinyin = false;
+    let dictChecked = false;
+    let dictResults = {};
+
+    function loadDictLesson(idx, shuffle = false) {
+      const words = [...HSK1_TYPING_LESSONS[idx].words];
+      if (shuffle) {
+        for (let i = words.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [words[i], words[j]] = [words[j], words[i]];
+        }
+      }
+      dictList = words;
+      dictIdx = 0;
+      dictResults = {};
+      renderDictCard();
+    }
+
+    function renderDictCard() {
+      const item = dictList[dictIdx];
+      if (!item) return;
+      const [stt, hanzi, pinyin, meaning, exHanzi, exPinyin, exMeaning] = item;
+      const isExample = dictModeSelect.value === "example";
+
+      const totalDone = Object.keys(dictResults).length;
+      const totalRight = Object.values(dictResults).filter(Boolean).length;
+      dictScoreText.textContent = `Đúng: ${totalRight} / ${totalDone}`;
+      dictIndexLabel.textContent = `Câu ${dictIdx + 1} / ${dictList.length}`;
+      dictSttLabel.textContent = `STT #${stt}`;
+
+      dictMeaningHint.textContent = isExample ? exMeaning : meaning;
+      dictMeaningHint.classList.toggle("hidden", !dictShowMeaning);
+
+      dictPinyinHint.textContent = isExample ? exPinyin : pinyin;
+      dictPinyinHint.classList.toggle("hidden", !dictShowPinyin);
+
+      dictToggleMeaningBtn.className = `px-3 py-1.5 rounded-lg border text-xs font-medium transition ${
+        dictShowMeaning ? "bg-[#0F2744] text-amber-200 border-[#0F2744]" : "border-slate-200 text-slate-700 hover:bg-slate-50"
+      }`;
+      dictTogglePinyinBtn.className = `px-3 py-1.5 rounded-lg border text-xs font-medium transition ${
+        dictShowPinyin ? "bg-[#0F2744] text-amber-200 border-[#0F2744]" : "border-slate-200 text-slate-700 hover:bg-slate-50"
+      }`;
+
+      dictInput.value = "";
+      dictInput.placeholder = isExample ? "Gõ câu ví dụ bạn nghe được..." : "Gõ chữ Hán bạn nghe được...";
+      dictChecked = false;
+      dictFeedback.classList.add("hidden");
+    }
+
+    function checkDictation() {
+      const item = dictList[dictIdx];
+      if (!item) return;
+      const [stt, hanzi, pinyin, meaning, exHanzi, exPinyin, exMeaning] = item;
+      const isExample = dictModeSelect.value === "example";
+      const expected = isExample ? exHanzi : hanzi;
+      const expectedPinyin = isExample ? exPinyin : pinyin;
+      const expectedMeaning = isExample ? exMeaning : meaning;
+
+      const typed = normalizeText(dictInput.value);
+      if (!typed) {
+        dictInput.focus();
+        return;
+      }
+
+      const isOk = typed === normalizeText(expected);
+      dictChecked = true;
+      dictResults[dictIdx] = isOk;
+
+      if (isOk && !isExample) {
+        typingState.words[stt] = typed;
+        saveTypingState();
+        renderTypingTable();
+      } else if (isOk && isExample) {
+        typingState.examples[stt] = typed;
+        saveTypingState();
+        renderTypingTable();
+      }
+
+      const totalDone = Object.keys(dictResults).length;
+      const totalRight = Object.values(dictResults).filter(Boolean).length;
+      dictScoreText.textContent = `Đúng: ${totalRight} / ${totalDone}`;
+
+      dictFeedback.classList.remove("hidden");
+      if (isOk) {
+        dictFeedback.className = "max-w-lg mx-auto rounded-xl p-4 border text-center space-y-1 bg-emerald-50 border-emerald-300 text-emerald-900";
+        dictFeedback.innerHTML = `
+          <div class="font-bold text-base">✅ Chuẩn cmnr!</div>
+          <div class="text-sm font-semibold">${expected} <span class="font-normal text-emerald-700">(${expectedPinyin})</span></div>
+          <div class="text-xs text-emerald-700">${expectedMeaning}</div>
+        `;
+      } else {
+        dictFeedback.className = "max-w-lg mx-auto rounded-xl p-4 border text-center space-y-1 bg-rose-50 border-rose-300 text-rose-900";
+        dictFeedback.innerHTML = `
+          <div class="font-bold text-base">❌ Còn non lắm!</div>
+          <div class="text-sm">Đáp án đúng: <span class="font-bold text-lg">${expected}</span> (${expectedPinyin})</div>
+          <div class="text-xs text-rose-700">${expectedMeaning}</div>
+        `;
+      }
+    }
+
+    dictPlayBtn.addEventListener("click", () => {
+      const item = dictList[dictIdx];
+      if (!item) return;
+      const text = dictModeSelect.value === "example" ? item[4] : item[1];
+      speakChinese(text, parseFloat(dictRateSelect.value) || 0.9);
+      dictInput.focus();
+    });
+
+    dictCheckBtn.addEventListener("click", checkDictation);
+
+    dictInput.addEventListener("keydown", (e) => {
+      if (e.key !== "Enter" || e.isComposing) return;
+      e.preventDefault();
+      if (!dictChecked) {
+        checkDictation();
+      } else if (dictIdx + 1 < dictList.length) {
+        dictIdx++;
+        renderDictCard();
+        const item = dictList[dictIdx];
+        if (item) {
+          const text = dictModeSelect.value === "example" ? item[4] : item[1];
+          speakChinese(text, parseFloat(dictRateSelect.value) || 0.9);
+        }
+        dictInput.focus();
+      }
+    });
+
+    dictPrevBtn.addEventListener("click", () => {
+      if (dictIdx > 0) {
+        dictIdx--;
+        renderDictCard();
+      }
+    });
+
+    dictNextBtn.addEventListener("click", () => {
+      if (dictIdx + 1 < dictList.length) {
+        dictIdx++;
+        renderDictCard();
+      }
+    });
+
+    dictLessonSelect.addEventListener("change", () => {
+      loadDictLesson(Number(dictLessonSelect.value), false);
+    });
+
+    dictModeSelect.addEventListener("change", () => {
+      dictResults = {};
+      dictIdx = 0;
+      renderDictCard();
+    });
+
+    dictShuffleBtn.addEventListener("click", () => {
+      loadDictLesson(Number(dictLessonSelect.value), true);
+    });
+
+    dictToggleMeaningBtn.addEventListener("click", () => {
+      dictShowMeaning = !dictShowMeaning;
+      dictMeaningHint.classList.toggle("hidden", !dictShowMeaning);
+      dictToggleMeaningBtn.className = `px-3 py-1.5 rounded-lg border text-xs font-medium transition ${
+        dictShowMeaning ? "bg-[#0F2744] text-amber-200 border-[#0F2744]" : "border-slate-200 text-slate-700 hover:bg-slate-50"
+      }`;
+    });
+
+    dictTogglePinyinBtn.addEventListener("click", () => {
+      dictShowPinyin = !dictShowPinyin;
+      dictPinyinHint.classList.toggle("hidden", !dictShowPinyin);
+      dictTogglePinyinBtn.className = `px-3 py-1.5 rounded-lg border text-xs font-medium transition ${
+        dictShowPinyin ? "bg-[#0F2744] text-amber-200 border-[#0F2744]" : "border-slate-200 text-slate-700 hover:bg-slate-50"
+      }`;
+    });
+
     // Init
     renderFilters();
     renderLessons();
     renderTypingTable();
+    renderDictCard();
   </script>
 </body>
 </html>
