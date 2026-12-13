@@ -78,7 +78,7 @@
             </span>
           </div>
           <p class="text-xs text-cyan-100/90 truncate hidden sm:block mt-0.5">
-            Kho bài tập HSK tương tác · Trắc nghiệm Azota &amp; Luyện gõ 500 từ HSK 1 (chuẩn 3.0)
+            Lộ trình học theo từng bài trung tâm · Trắc nghiệm tự động, Luyện gõ &amp; Nghe chép chính tả
           </p>
         </div>
       </div>
@@ -95,7 +95,7 @@
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
           </svg>
-          <span>Thêm bài thử</span>
+          <span>Thêm bài mới</span>
         </button>
       </div>
     </div>
@@ -106,7 +106,7 @@
         <button id="tabAzotaBtn" type="button"
           class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition bg-white text-[#032541] shadow-sm shrink-0">
           <span>📝</span>
-          <span>Trắc nghiệm Azota</span>
+          <span>Trắc nghiệm theo bài</span>
         </button>
         <button id="tabTypingBtn" type="button"
           class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition text-cyan-100 hover:bg-white/15 shrink-0">
@@ -158,7 +158,7 @@
       <div class="p-3.5 border-t border-[#EFECE4] text-xs text-slate-600 bg-[#FAF9F5] space-y-1">
         <div class="font-medium text-[#0F2744] md:hidden">Chúc các bạn học vui vẻ!</div>
         <div>
-          Thêm đề mới bằng cách dán link <code class="px-1 py-0.5 bg-slate-200/70 rounded text-slate-800">azota.vn/de-thi/...</code> vào mảng <code class="px-1 py-0.5 bg-slate-200/70 rounded text-slate-800">LESSONS</code>.
+          Bấm <b>+ Thêm bài mới</b> để dán từ vựng Bài 3.2, Bài 4, Bài 5... hoặc copy mã dán vào mảng <code class="px-1 py-0.5 bg-slate-200/70 rounded text-slate-800">LESSONS</code> trên GitHub.
         </div>
       </div>
     </aside>
@@ -169,37 +169,63 @@
       <div class="bg-white rounded-xl border border-[#E5E2D9] p-4 flex flex-wrap items-center justify-between gap-3 shadow-sm">
         <div class="min-w-0">
           <div class="flex items-center gap-2 mb-1">
-            <span id="activeLevelBadge" class="px-2.5 py-0.5 text-xs font-semibold rounded-md bg-[#0F2744] text-amber-200">HSK 1</span>
-            <span id="activeCountBadge" class="text-xs font-medium text-slate-500">90 câu trắc nghiệm</span>
+            <span id="activeLevelBadge" class="px-2.5 py-0.5 text-xs font-semibold rounded-md bg-[#0F2744] text-amber-200">Trung tâm</span>
+            <span id="activeCountBadge" class="text-xs font-medium text-slate-500">30 từ · 90 câu trắc nghiệm</span>
           </div>
-          <h2 id="activeTitle" class="font-academic text-base sm:text-lg font-bold text-[#0F2744] truncate">Từ vựng Bài 3.1 (HSK 1)</h2>
-          <p id="activeDesc" class="text-xs sm:text-sm text-slate-600 truncate">30 từ vựng × 3 phần: Hán → Việt, Việt → Hán, Hán → Pinyin</p>
+          <h2 id="activeTitle" class="font-academic text-base sm:text-lg font-bold text-[#0F2744] truncate">Bài 3.1 — Từ vựng trên lớp</h2>
+          <p id="activeDesc" class="text-xs sm:text-sm text-slate-600 truncate">Tự động sinh trắc nghiệm 4 đáp án (Hán → Việt, Việt → Hán, Hán → Pinyin)</p>
         </div>
 
-        <div class="flex items-center gap-2 shrink-0">
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <button id="copyLessonCodeBtn" type="button"
+            class="hidden px-3 py-2 rounded-lg border border-cyan-300 bg-cyan-50 text-xs sm:text-sm font-medium text-[#074f6e] hover:bg-cyan-100 transition">
+            📋 Copy mã lưu GitHub
+          </button>
           <button id="reloadFrameBtn" type="button"
             class="px-3 py-2 rounded-lg border border-[#DCD8CC] text-xs sm:text-sm font-medium text-[#0F2744] hover:bg-[#F7F6F2] transition">
-            Tải lại đề
+            🔀 Đảo đề mới
           </button>
-          <a id="openExternalLink" href="https://azota.vn/de-thi/oneooj" target="_blank" rel="noopener noreferrer"
+          <a id="openExternalLink" href="#quizContainer"
             class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#A61B1B] text-white text-xs sm:text-sm font-medium hover:bg-[#8C1616] transition shadow-sm">
-            <span>Mở trên Azota</span>
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M14 3h7v7m0-7L10 14"/>
-            </svg>
+            <span>🎯 Ôn câu sai</span>
           </a>
         </div>
       </div>
 
-      <!-- Azota Iframe Container -->
-      <div class="bg-white rounded-xl border border-[#E5E2D9] shadow-sm overflow-hidden flex-1 flex flex-col">
-        <iframe id="azotaFrame"
-          src="https://azota.vn/de-thi/oneooj"
-          title="TuVungBai3.1Hsk1"
-          class="w-full flex-1 min-h-[760px] border-0"
-          allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture"
-          allowfullscreen>
-        </iframe>
+      <!-- Built-in Quiz Controls & Container -->
+      <div id="quizContainer" class="bg-white rounded-xl border border-[#E5E2D9] shadow-sm p-4 sm:p-5 flex-1 flex flex-col gap-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-100">
+          <div id="quizTypePills" class="flex flex-wrap gap-1.5">
+            <button type="button" data-qtype="all" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0F2744] text-amber-200 transition">Tất cả (3 phần)</button>
+            <button type="button" data-qtype="han_vi" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#F2EFE8] text-slate-700 hover:bg-[#E7E3D8] transition">Hán → Việt</button>
+            <button type="button" data-qtype="vi_han" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#F2EFE8] text-slate-700 hover:bg-[#E7E3D8] transition">Việt → Hán</button>
+            <button type="button" data-qtype="han_py" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#F2EFE8] text-slate-700 hover:bg-[#E7E3D8] transition">Hán → Pinyin</button>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button id="quizViewSingleBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[#074f6e] text-white transition">Từng câu</button>
+            <button id="quizViewListBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[#F2EFE8] text-slate-700 hover:bg-[#E7E3D8] transition">Toàn bộ đề</button>
+          </div>
+        </div>
+
+        <!-- Score Banner (shown after submit or during quiz) -->
+        <div id="quizScoreBanner" class="hidden rounded-xl p-3.5 border bg-[#F4F7FB] border-[#15355B]/20 flex flex-wrap items-center justify-between gap-2">
+          <div id="quizScoreSummary" class="text-sm font-semibold text-[#0F2744]"></div>
+          <div class="flex items-center gap-2">
+            <button id="quizRetryWrongBtn" type="button" class="hidden px-3 py-1.5 rounded-lg bg-rose-600 text-white text-xs font-semibold hover:bg-rose-700 transition">
+              Ôn lại câu sai
+            </button>
+            <button id="quizResetBtn" type="button" class="px-3 py-1.5 rounded-lg bg-[#0F2744] text-amber-200 text-xs font-semibold hover:bg-[#15355B] transition">
+              Làm lại đề mới
+            </button>
+          </div>
+        </div>
+
+        <!-- Single Question Card Mode -->
+        <div id="quizSingleArea" class="flex-1 flex flex-col justify-between gap-4 py-2"></div>
+
+        <!-- Full List Mode -->
+        <div id="quizListArea" class="hidden flex-col gap-4"></div>
       </div>
     </main>
   </div>
@@ -416,11 +442,11 @@
     </div>
   </div>
 
-  <!-- Add Lesson Modal (for Azota) -->
+  <!-- Add Lesson Modal (for Custom Vocabulary Lessons) -->
   <div id="addModal" class="fixed inset-0 z-50 bg-slate-900/50 hidden items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-xl border border-[#E5E2D9] space-y-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-5 shadow-xl border border-[#E5E2D9] space-y-4">
       <div class="flex items-center justify-between">
-        <h3 class="font-academic text-base font-bold text-[#0F2744]">Thêm bài Azota (lưu tạm trên trình duyệt)</h3>
+        <h3 class="font-academic text-base font-bold text-[#0F2744]">Thêm bài học từ vựng mới</h3>
         <button id="closeModalBtn" type="button" class="p-1 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
@@ -429,32 +455,33 @@
       </div>
 
       <form id="addLessonForm" class="space-y-3">
-        <div>
-          <label class="block text-xs font-medium text-slate-700 mb-1">Tên bài học</label>
-          <input id="newTitle" type="text" required placeholder="VD: Từ vựng Bài 4 (HSK 1)"
-            class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#15355B]" />
-        </div>
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-medium text-slate-700 mb-1">Cấp độ</label>
-            <input id="newLevel" type="text" value="HSK 1" required
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-medium text-slate-700 mb-1">Tên bài học</label>
+            <input id="newTitle" type="text" required placeholder="VD: Bài 3.2 — Gia đình"
               class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#15355B]" />
           </div>
           <div>
-            <label class="block text-xs font-medium text-slate-700 mb-1">Số câu</label>
-            <input id="newCount" type="number" min="1" value="60" required
+            <label class="block text-xs font-medium text-slate-700 mb-1">Nhóm / Giáo trình</label>
+            <input id="newLevel" type="text" value="Trung tâm" required
               class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#15355B]" />
           </div>
         </div>
+
         <div>
-          <label class="block text-xs font-medium text-slate-700 mb-1">Link đề Azota</label>
-          <input id="newUrl" type="url" required placeholder="https://azota.vn/de-thi/..."
+          <label class="block text-xs font-medium text-slate-700 mb-1">Mô tả ngắn (tuỳ chọn)</label>
+          <input id="newDesc" type="text" placeholder="VD: Từ vựng học buổi tối thứ 4"
             class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#15355B]" />
         </div>
+
         <div>
-          <label class="block text-xs font-medium text-slate-700 mb-1">Mô tả ngắn</label>
-          <input id="newDesc" type="text" placeholder="VD: 20 từ vựng chủ đề gia đình"
-            class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#15355B]" />
+          <label class="block text-xs font-medium text-slate-700 mb-1">
+            Danh sách từ vựng <span class="text-slate-400 font-normal">(mỗi dòng 1 từ: Chữ Hán | Pinyin | Nghĩa Việt)</span>
+          </label>
+          <textarea id="newWordsInput" rows="7" required
+            placeholder="爸爸 | bàba | Bố&#10;妈妈 | māma | Mẹ&#10;哥哥 | gēge | Anh trai&#10;姐姐 | jiějie | Chị gái"
+            class="w-full px-3 py-2 text-sm font-mono border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#15355B]"></textarea>
+          <p class="text-[11px] text-slate-500 mt-1">Tối thiểu 4 từ để hệ thống tự sinh trắc nghiệm 4 đáp án.</p>
         </div>
 
         <p id="formError" class="text-xs text-rose-600 hidden"></p>
@@ -466,7 +493,7 @@
           </button>
           <button type="submit"
             class="px-4 py-2 rounded-lg bg-[#0F2744] text-white text-sm font-medium hover:bg-[#15355B]">
-            Thêm bài
+            Tạo bài trắc nghiệm
           </button>
         </div>
       </form>
@@ -495,23 +522,50 @@
 
   <script>
     // =========================================================================
-    // 1. DANH SÁCH ĐỀ AZOTA (THÊM MỤC MỚI VÀO ĐÂY KHI CÓ LINK AZOTA MỚI)
+    // 1. DANH SÁCH BÀI HỌC THEO LỘ TRÌNH (THÊM BÀI 3.2, BÀI 4, BÀI 5 VÀO ĐÂY)
+    // Mỗi từ gồm: [Chữ Hán, Pinyin, Nghĩa Việt]
     // =========================================================================
     const LESSONS = [
       {
-        id: "hsk1-bai-3-1",
-        level: "HSK 1",
-        title: "Từ vựng Bài 3.1 (HSK 1)",
-        desc: "30 từ vựng × 3 phần: Hán → Việt, Việt → Hán, Hán → Pinyin",
-        count: 90,
-        azotaUrl: "https://azota.vn/de-thi/oneooj"
+        id: "bai-3-1",
+        level: "Trung tâm",
+        title: "Bài 3.1 — Từ vựng trên lớp",
+        desc: "30 từ vựng cơ bản · Tự động đảo 3 dạng câu hỏi",
+        words: [
+          ["学习", "xuéxí", "học"],
+          ["英语", "Yīngyǔ", "tiếng Anh"],
+          ["阿拉伯语", "Ālābóyǔ", "tiếng Ả Rập"],
+          ["德语", "Déyǔ", "tiếng Đức"],
+          ["俄语", "Éyǔ", "tiếng Nga"],
+          ["法语", "Fǎyǔ", "tiếng Pháp"],
+          ["韩国语", "Hánguóyǔ", "tiếng Hàn Quốc"],
+          ["日语", "Rìyǔ", "tiếng Nhật"],
+          ["西班牙语", "Xībānyáyǔ", "tiếng Tây Ban Nha"],
+          ["对", "duì", "đúng"],
+          ["明天", "míngtiān", "ngày mai"],
+          ["今天", "jīntiān", "hôm nay"],
+          ["昨天", "zuótiān", "hôm qua"],
+          ["今年", "jīnnián", "năm nay"],
+          ["明年", "míngnián", "năm sau"],
+          ["去年", "qùnián", "năm trước"],
+          ["见", "jiàn", "gặp"],
+          ["去", "qù", "đi"],
+          ["邮局", "yóujú", "bưu điện"],
+          ["寄信", "jì xìn", "gửi thư"],
+          ["银行", "yínháng", "ngân hàng"],
+          ["取钱", "qǔ qián", "rút tiền"],
+          ["北京", "Běijīng", "Bắc Kinh"],
+          ["太原", "Tàiyuán", "Thái Nguyên"],
+          ["河内", "Hénèi", "Hà Nội"],
+          ["越南", "Yuènán", "Việt Nam"],
+          ["用", "yòng", "dùng"],
+          ["想", "xiǎng", "muốn"],
+          ["做", "zuò", "làm"],
+          ["国家", "guójiā", "quốc gia"]
+        ]
       }
     ];
 
-    // =========================================================================
-    // 2. DỮ LIỆU 500 TỪ VỰNG HSK 1 (CHUẨN 3.0) TỪ FILE EXCEL CỦA MA TIẾN DŨNG
-    // Format mỗi từ: [stt, hanzi, pinyin, meaning, exHanzi, exPinyin, exMeaning]
-    // =========================================================================
     const HSK1_TYPING_LESSONS = [{"name":"Bài 1 (1-50)","words":[[1,"爱","ài","Yêu, thích","我爱学习汉语","Wǒ ài xuéxí Hànyǔ","Tôi thích học tiếng Trung"],[2,"爱好","àihào","Sở thích","我的爱好是听音乐","Wǒ de àihào shì tīng yīnyuè","Sở thích của tôi là nghe nhạc"],[3,"八","bā","Số tám (8)","我有八本书","Wǒ yǒu bā běn shū","Tôi có tám quyển sách"],[4,"爸爸","bàba","Bố, ba","我爸爸是医生","Wǒ bàba shì yīshēng","Bố tôi là bác sĩ"],[5,"吧","ba","Nhé, đi, nhỉ (trợ từ)","我们走吧","Wǒmen zǒu ba","Chúng ta đi thôi nhé"],[6,"白","bái","Màu trắng","这件衣服很白","Zhè jiàn yīfu hěn bái","Cái áo này rất trắng"],[7,"白天","báitiān","Ban ngày","我白天工作","Wǒ báitiān gōngzuò","Tôi làm việc vào ban ngày"],[8,"百","bǎi","Trăm (100)","这本书一百块钱","Zhè běn shū yìbǎi kuài qián","Quyển sách này 100 tệ"],[9,"班","bān","Lớp học, ca làm","我们班有二十个人","Wǒmen bān yǒu èrshí gè rén","Lớp chúng tôi có 20 người"],[10,"半","bàn","Nửa, rưỡi","现在八点半","Xiànzài bā diǎn bàn","Bây giờ là 8 giờ rưỡi"],[11,"半年","bànnián","Nửa năm","我学汉语半年了","Wǒ xué Hànyǔ bànnián le","Tôi học tiếng Trung được nửa năm rồi"],[12,"半天","bàntiān","Nửa ngày, một lúc lâu","我等了你半天","Wǒ děng le nǐ bàntiān","Tôi đợi bạn cả nửa ngày rồi"],[13,"帮","bāng","Giúp đỡ","请你帮我一下","Qǐng nǐ bāng wǒ yíxià","Làm ơn giúp tôi một chút"],[14,"帮忙","bāngmáng","Giúp đỡ, giúp một tay","谢谢你来帮忙","Xièxie nǐ lái bāngmáng","Cảm ơn bạn đã đến giúp"],[15,"包","bāo","Túi, gói, cặp","这是我的包","Zhè shì wǒ de bāo","Đây là túi của tôi"],[16,"包子","bāozi","Bánh bao","早上我吃包子","Zǎoshang wǒ chī bāozi","Buổi sáng tôi ăn bánh bao"],[17,"杯","bēi","Cốc, ly (lượng từ)","请给我一杯水","Qǐng gěi wǒ yì bēi shuǐ","Cho tôi xin một cốc nước"],[18,"杯子","bēizi","Cái cốc, cái ly","这个杯子很漂亮","Zhège bēizi hěn piàoliang","Cái cốc này rất đẹp"],[19,"北","běi","Phương Bắc","学校在北面","Xuéxiào zài běimiàn","Trường học ở phía Bắc"],[20,"北边","běibiān","Phía Bắc","医院在公园北边","Yīyuàn zài gōngyuán běibiān","Bệnh viện ở phía Bắc công viên"],[21,"北京","Běijīng","Bắc Kinh","我想去北京玩","Wǒ xiǎng qù Běijīng wán","Tôi muốn đi Bắc Kinh chơi"],[22,"本","běn","Quyển, cuốn (lượng từ)","我买了一本书","Wǒ mǎi le yì běn shū","Tôi đã mua một quyển sách"],[23,"本子","běnzi","Quyển vở, sổ tay","请把名字写在本子上","Qǐng bǎ míngzi xiě zài běnzi shàng","Hãy viết tên vào vở"],[24,"比","bǐ","So với, so sánh","他比我高","Tā bǐ wǒ gāo","Anh ấy cao hơn tôi"],[25,"别","bié","Đừng","你别说话","Nǐ bié shuōhuà","Bạn đừng nói chuyện"],[26,"别的","biéde","Cái khác, khác","你还要别的吗","Nǐ hái yào biéde ma","Bạn còn cần thứ khác không"],[27,"别人","biérén","Người khác","不要笑别人","Búyào xiào biérén","Đừng cười nhạo người khác"],[28,"病","bìng","Bệnh, bị ốm","他今天生病了","Tā jīntiān shēngbìng le","Hôm nay anh ấy bị ốm rồi"],[29,"病人","bìngrén","Bệnh nhân, người bệnh","医生在看病人","Yīshēng zài kàn bìngrén","Bác sĩ đang khám cho bệnh nhân"],[30,"不大","búdà","Không lớn, không lắm","这个房间不大","Zhège fángjiān búdà","Căn phòng này không lớn"],[31,"不对","búduì","Không đúng, sai","你这样说不对","Nǐ zhèyàng shuō búduì","Bạn nói như vậy không đúng"],[32,"不客气","bú kèqi","Không có gì, đừng khách sáo","不客气这是我应该做的","Bú kèqi zhè shì wǒ yīnggāi zuò de","Đừng khách sáo đây là việc tôi nên làm"],[33,"不用","búyòng","Không cần","不用谢","Búyòng xiè","Không cần cảm ơn"],[34,"不","bù","Không","我今天不去学校","Wǒ jīntiān bú qù xuéxiào","Hôm nay tôi không đi học"],[35,"菜","cài","Rau, món ăn","我喜欢吃中国菜","Wǒ xǐhuan chī Zhōngguó cài","Tôi thích ăn món Trung Quốc"],[36,"茶","chá","Trà","请喝茶","Qǐng hē chá","Mời uống trà"],[37,"差","chà","Kém, thiếu","现在差五分九点","Xiànzài chà wǔ fēn jiǔ diǎn","Bây giờ là 9 giờ kém 5"],[38,"常","cháng","Thường","我常去图书馆","Wǒ cháng qù túshūguǎn","Tôi thường đi thư viện"],[39,"常常","chángcháng","Thường xuyên","他常常帮助我","Tā chángcháng bāngzhù wǒ","Anh ấy thường xuyên giúp đỡ tôi"],[40,"唱","chàng","Hát","她唱得很好听","Tā chàng de hěn hǎotīng","Cô ấy hát rất hay"],[41,"唱歌","chànggē","Ca hát, hát","我喜欢唱歌","Wǒ xǐhuan chànggē","Tôi thích ca hát"],[42,"车","chē","Xe","外面有很多车","Wàimiàn yǒu hěn duō chē","Bên ngoài có rất nhiều xe"],[43,"车票","chēpiào","Vé xe","我买好了车票","Wǒ mǎi hǎo le chēpiào","Tôi đã mua xong vé xe"],[44,"车上","chēshàng","Trên xe","车上有很多人","Chēshàng yǒu hěn duō rén","Trên xe có rất nhiều người"],[45,"车站","chēzhàn","Bến xe, nhà ga","我们在车站见面","Wǒmen zài chēzhàn jiànmiàn","Chúng ta gặp nhau ở bến xe"],[46,"吃","chī","Ăn","你想吃什么","Nǐ xiǎng chī shénme","Bạn muốn ăn gì"],[47,"吃饭","chīfàn","Ăn cơm","我们一起去吃饭吧","Wǒmen yìqǐ qù chīfàn ba","Chúng ta cùng đi ăn cơm nhé"],[48,"出","chū","Ra, xuất hiện","太阳出来了","Tàiyáng chūlái le","Mặt trời mọc rồi"],[49,"出来","chūlái","Đi ra (về phía người nói)","请你出来一下","Qǐng nǐ chūlái yíxià","Làm ơn ra đây một chút"],[50,"出去","chūqù","Đi ra ngoài","我想出去走走","Wǒ xiǎng chūqù zǒuzou","Tôi muốn ra ngoài đi dạo"]]},{"name":"Bài 2 (51-100)","words":[[51,"穿","chuān","Mặc, đi (giày)","今天你穿什么衣服","Jīntiān nǐ chuān shénme yīfu","Hôm nay bạn mặc quần áo gì"],[52,"床","chuáng","Cái giường","这张床很舒服","Zhè zhāng chuáng hěn shūfu","Chiếc giường này rất êm"],[53,"次","cì","Lần (lượng từ)","我去过两次北京","Wǒ qùguo liǎng cì Běijīng","Tôi đã đi Bắc Kinh hai lần"],[54,"从","cóng","Từ (giới từ)","我从越南来","Wǒ cóng Yuènán lái","Tôi đến từ Việt Nam"],[55,"错","cuò","Sai, lỗi","对不起我错了","Duìbuqǐ wǒ cuò le","Xin lỗi tôi sai rồi"],[56,"打","dǎ","Đánh, chơi (thể thao), gọi","他喜欢打篮球","Tā xǐhuan dǎ lánqiú","Anh ấy thích chơi bóng rổ"],[57,"打车","dǎchē","Bắt taxi, đi taxi","我们打车去机场吧","Wǒmen dǎchē qù jīchǎng ba","Chúng ta bắt taxi ra sân bay nhé"],[58,"打电话","dǎ diànhuà","Gọi điện thoại","我给妈妈打电话","Wǒ gěi māma dǎ diànhuà","Tôi gọi điện thoại cho mẹ"],[59,"打开","dǎkāi","Mở ra","请打开书","Qǐng dǎkāi shū","Xin hãy mở sách ra"],[60,"打球","dǎqiú","Chơi bóng","下午我们去打球","Xiàwǔ wǒmen qù dǎqiú","Buổi chiều chúng tôi đi chơi bóng"],[61,"大","dà","To, lớn","这个苹果很大","Zhège píngguǒ hěn dà","Quả táo này rất to"],[62,"大学","dàxué","Đại học","我在大学学习","Wǒ zài dàxué xuéxí","Tôi học ở trường đại học"],[63,"大学生","dàxuéshēng","Sinh viên đại học","他是一名大学生","Tā shì yì míng dàxuéshēng","Anh ấy là một sinh viên đại học"],[64,"到","dào","Đến, tới","我已经到学校了","Wǒ yǐjīng dào xuéxiào le","Tôi đã đến trường rồi"],[65,"得到","dédào","Nhận được, đạt được","我得到了老师的帮助","Wǒ dédào le lǎoshī de bāngzhù","Tôi nhận được sự giúp đỡ của thầy cô"],[66,"地","de","Trợ từ trạng ngữ","他高兴地说","Tā gāoxìng de shuō","Anh ấy vui vẻ nói"],[67,"的","de","Của (trợ từ định ngữ)","这是我的手机","Zhè shì wǒ de shǒujī","Đây là điện thoại của tôi"],[68,"等","děng","Đợi, chờ","请等我一会儿","Qǐng děng wǒ yíhuìr","Xin đợi tôi một lát"],[69,"地","dì","Đất, mặt đất","地上有一本书","Dìshang yǒu yì běn shū","Trên mặt đất có một quyển sách"],[70,"地点","dìdiǎn","Địa điểm","见面的地点在哪儿","Jiànmiàn de dìdiǎn zài nǎr","Địa điểm gặp mặt ở đâu"],[71,"地方","dìfang","Nơi, chỗ, địa phương","这个地方很美","Zhège dìfang hěn měi","Nơi này rất đẹp"],[72,"地上","dìshang","Trên mặt đất","别把衣服放在地上","Bié bǎ yīfu fàng zài dìshang","Đừng để quần áo trên mặt đất"],[73,"地图","dìtú","Bản đồ","我看一下地图","Wǒ kàn yíxià dìtú","Tôi xem bản đồ một chút"],[74,"弟弟","dìdi","Em trai","我弟弟今年十岁","Wǒ dìdi jīnnián shí suì","Em trai tôi năm nay 10 tuổi"],[75,"第","dì","Thứ (số thứ tự)","这是我第一次来中国","Zhè shì wǒ dì yī cì lái Zhōngguó","Đây là lần đầu tiên tôi đến Trung Quốc"],[76,"点","diǎn","Giờ, gọi món, chút","现在几点了","Xiànzài jǐ diǎn le","Bây giờ là mấy giờ rồi"],[77,"电","diàn","Điện","手机没有电了","Shǒujī méiyǒu diàn le","Điện thoại hết pin rồi"],[78,"电话","diànhuà","Điện thoại","你的电话号码是多少","Nǐ de diànhuà hàomǎ shì duōshao","Số điện thoại của bạn là bao nhiêu"],[79,"电脑","diànnǎo","Máy tính","我用电脑学习","Wǒ yòng diànnǎo xuéxí","Tôi dùng máy tính để học"],[80,"电视","diànshì","Ti vi","晚上我看电视","Wǎnshang wǒ kàn diànshì","Buổi tối tôi xem ti vi"],[81,"电视机","diànshìjī","Máy thu hình, ti vi","我家买了一台新电视机","Wǒ jiā mǎi le yì tái xīn diànshìjī","Nhà tôi mua một chiếc ti vi mới"],[82,"电影","diànyǐng","Phim điện ảnh","周末我去看电影","Zhōumò wǒ qù kàn diànyǐng","Cuối tuần tôi đi xem phim"],[83,"电影院","diànyǐngyuàn","Rạp chiếu phim","电影院离这里很近","Diànyǐngyuàn lí zhèlǐ hěn jìn","Rạp chiếu phim rất gần đây"],[84,"东","dōng","Phương Đông","太阳从东边出来","Tàiyáng cóng dōngbiān chūlái","Mặt trời mọc từ phía Đông"],[85,"东边","dōngbiān","Phía Đông","超市在学校东边","Chāoshì zài xuéxiào dōngbiān","Siêu thị ở phía Đông trường học"],[86,"东西","dōngxi","Đồ vật, thứ","我去买点东西","Wǒ qù mǎi diǎn dōngxi","Tôi đi mua chút đồ"],[87,"动","dòng","Động, cử động","你别动","Nǐ bié dòng","Bạn đừng cử động"],[88,"动作","dòngzuò","Động tác","这个动作很简单","Zhège dòngzuò hěn jiǎndān","Động tác này rất đơn giản"],[89,"都","dōu","Đều","我们都是学生","Wǒmen dōu shì xuésheng","Chúng tôi đều là học sinh"],[90,"读","dú","Đọc","请跟我读","Qǐng gēn wǒ dú","Hãy đọc theo tôi"],[91,"读书","dúshū","Đọc sách, đi học","我喜欢在图书馆读书","Wǒ xǐhuan zài túshūguǎn dúshū","Tôi thích đọc sách ở thư viện"],[92,"对","duì","Đúng, đối với","你说得很对","Nǐ shuō de hěn duì","Bạn nói rất đúng"],[93,"对不起","duìbuqǐ","Xin lỗi","对不起我来晚了","Duìbuqǐ wǒ lái wǎn le","Xin lỗi tôi đến muộn rồi"],[94,"多","duō","Nhiều, bao nhiêu","这里人很多","Zhèlǐ rén hěn duō","Ở đây rất đông người"],[95,"多少","duōshao","Bao nhiêu","这个多少钱","Zhège duōshao qián","Cái này bao nhiêu tiền"],[96,"饿","è","Đói","我饿了想吃饭","Wǒ è le xiǎng chīfàn","Tôi đói rồi muốn ăn cơm"],[97,"儿子","érzi","Con trai","他有一个儿子","Tā yǒu yí gè érzi","Ông ấy có một người con trai"],[98,"二","èr","Số hai (2)","今天是二号","Jīntiān shì èr hào","Hôm nay là mùng hai"],[99,"饭","fàn","Cơm, bữa ăn","饭做好了","Fàn zuò hǎo le","Cơm nấu xong rồi"],[100,"饭店","fàndiàn","Nhà hàng, khách sạn","我们去那家饭店吃饭","Wǒmen qù nà jiā fàndiàn chīfàn","Chúng ta đến nhà hàng kia ăn cơm"]]},{"name":"Bài 3 (101-150)","words":[[101,"房间","fángjiān","Căn phòng","我的房间很干净","Wǒ de fángjiān hěn gānjìng","Phòng của tôi rất sạch sẽ"],[102,"房子","fángzi","Ngôi nhà","这所房子很漂亮","Zhè suǒ fángzi hěn piàoliang","Ngôi nhà này rất đẹp"],[103,"放","fàng","Đặt, để","把书放在桌子上","Bǎ shū fàng zài zhuōzi shàng","Đặt quyển sách lên trên bàn"],[104,"放假","fàngjià","Nghỉ lễ, nghỉ học","下个月我们放假","Xià gè yuè wǒmen fàngjià","Tháng sau chúng tôi được nghỉ"],[105,"放学","fàngxué","Tan học","下午五点放学","Xiàwǔ wǔ diǎn fàngxué","Năm giờ chiều tan học"],[106,"飞","fēi","Bay","小鸟在天上飞","Xiǎoniǎo zài tiānshang fēi","Chim nhỏ đang bay trên trời"],[107,"飞机","fēijī","Máy bay","我坐飞机去上海","Wǒ zuò fēijī qù Shànghǎi","Tôi đi máy bay tới Thượng Hải"],[108,"非常","fēicháng","Rất, vô cùng","我非常喜欢你","Wǒ fēicháng xǐhuan nǐ","Tôi vô cùng thích bạn"],[109,"分","fēn","Phút, điểm, chia","现在八点十分","Xiànzài bā diǎn shí fēn","Bây giờ là 8 giờ 10 phút"],[110,"风","fēng","Gió","今天风很大","Jīntiān fēng hěn dà","Hôm nay gió rất to"],[111,"干","gān","Khô","衣服干了","Yīfu gān le","Quần áo khô rồi"],[112,"干净","gānjìng","Sạch sẽ","教室很干净","Jiàoshì hěn gānjìng","Phòng học rất sạch sẽ"],[113,"干","gàn","Làm","你在干什么","Nǐ zài gàn shénme","Bạn đang làm gì thế"],[114,"干什么","gàn shénme","Làm gì","周末你干什么","Zhōumò nǐ gàn shénme","Cuối tuần bạn làm gì"],[115,"高","gāo","Cao","这座山很高","Zhè zuò shān hěn gāo","Ngọn núi này rất cao"],[116,"高兴","gāoxìng","Vui vẻ, vui mừng","认识你很高兴","Rènshi nǐ hěn gāoxìng","Rất vui được quen biết bạn"],[117,"告诉","gàosu","Nói cho biết, bảo","请告诉我你的名字","Qǐng gàosu wǒ nǐ de míngzi","Hãy nói cho tôi biết tên của bạn"],[118,"哥哥","gēge","Anh trai","我哥哥在工作","Wǒ gēge zài gōngzuò","Anh trai tôi đang đi làm"],[119,"歌","gē","Bài hát","这首歌很好听","Zhè shǒu gē hěn hǎotīng","Bài hát này rất hay"],[120,"个","gè","Cái, chiếc, người (lượng từ)","我吃了一个苹果","Wǒ chī le yí gè píngguǒ","Tôi đã ăn một quả táo"],[121,"给","gěi","Cho, đưa cho","我给你一本书","Wǒ gěi nǐ yì běn shū","Tôi đưa cho bạn một quyển sách"],[122,"跟","gēn","Cùng, với, theo","我跟朋友去玩","Wǒ gēn péngyou qù wán","Tôi đi chơi cùng bạn"],[123,"工人","gōngrén","Công nhân","他是一位好工人","Tā shì yí wèi hǎo gōngrén","Ông ấy là một công nhân giỏi"],[124,"工作","gōngzuò","Công việc, làm việc","我很喜欢这份工作","Wǒ hěn xǐhuan zhè fèn gōngzuò","Tôi rất thích công việc này"],[125,"关","guān","Đóng, tắt","请关门","Qǐng guānmén","Xin hãy đóng cửa"],[126,"关上","guānshang","Đóng lại, tắt đi","把窗户关上吧","Bǎ chuānghu guānshang ba","Đóng cửa sổ lại nhé"],[127,"贵","guì","Đắt, quý","这件衣服太贵了","Zhè jiàn yīfu tài guì le","Cái áo này đắt quá"],[128,"国","guó","Nước, quốc gia","你去过几个国","Nǐ qùguo jǐ gè guó","Bạn đã đi qua mấy nước rồi"],[129,"国家","guójiā","Quốc gia, đất nước","我爱我的国家","Wǒ ài wǒ de guójiā","Tôi yêu đất nước của tôi"],[130,"国外","guówài","Nước ngoài","他在国外学习","Tā zài guówài xuéxí","Anh ấy học ở nước ngoài"],[131,"过","guò","Qua, đã từng","我吃过北京烤鸭","Wǒ chīguo Běijīng kǎoyā","Tôi đã từng ăn vịt quay Bắc Kinh"],[132,"还","hái","Vẫn, còn","他还没来","Tā hái méi lái","Anh ấy vẫn chưa đến"],[133,"还是","háishi","Hay là, vẫn là","你喝茶还是喝咖啡","Nǐ hē chá háishi hē kāfēi","Bạn uống trà hay uống cà phê"],[134,"还有","háiyǒu","Còn có","我还有一个问题","Wǒ háiyǒu yí gè wèntí","Tôi còn có một câu hỏi nữa"],[135,"孩子","háizi","Trẻ em, con cái","孩子在学校学习","Háizi zài xuéxiào xuéxí","Con cái đang học ở trường"],[136,"汉语","Hànyǔ","Tiếng Hán, tiếng Trung","汉语不太难","Hànyǔ bú tài nán","Tiếng Trung không khó lắm"],[137,"汉字","Hànzì","Chữ Hán","我会写很多汉字","Wǒ huì xiě hěn duō Hànzì","Tôi biết viết rất nhiều chữ Hán"],[138,"好","hǎo","Tốt, khỏe, ngon","今天天气很好","Jīntiān tiānqì hěn hǎo","Thời tiết hôm nay rất đẹp"],[139,"好吃","hǎochī","Ngon (đồ ăn)","这个菜真好吃","Zhège cài zhēn hǎochī","Món ăn này thật ngon"],[140,"好看","hǎokàn","Đẹp, hay (phim/sách)","这部电影很好看","Zhè bù diànyǐng hěn hǎokàn","Bộ phim này rất hay"],[141,"好听","hǎotīng","Hay (âm thanh/bài hát)","她的声音很好听","Tā de shēngyīn hěn hǎotīng","Giọng của cô ấy rất hay"],[142,"好玩儿","hǎowánr","Vui, thú vị","这个游戏很好玩儿","Zhège yóuxì hěn hǎowánr","Trò chơi này rất vui"],[143,"号","hào","Ngày, số","今天是五月十号","Jīntiān shì wǔyuè shí hào","Hôm nay là ngày 10 tháng 5"],[144,"喝","hē","Uống","我想喝水","Wǒ xiǎng hē shuǐ","Tôi muốn uống nước"],[145,"和","hé","Và, cùng","我和他是好朋友","Wǒ hé tā shì hǎo péngyou","Tôi và anh ấy là bạn thân"],[146,"很","hěn","Rất","我今天很忙","Wǒ jīntiān hěn máng","Hôm nay tôi rất bận"],[147,"后","hòu","Sau, phía sau","三天后我回家","Sān tiān hòu wǒ huíjiā","Ba ngày sau tôi về nhà"],[148,"后边","hòubiān","Phía sau, đằng sau","学校后边有个公园","Xuéxiào hòubiān yǒu gè gōngyuán","Đằng sau trường có một công viên"],[149,"后天","hòutiān","Ngày kia","后天我有考试","Hòutiān wǒ yǒu kǎoshì","Ngày kia tôi có bài kiểm tra"],[150,"花","huā","Hoa, bông hoa","这些花很漂亮","Zhèxiē huā hěn piàoliang","Những bông hoa này rất đẹp"]]},{"name":"Bài 4 (151-200)","words":[[151,"话","huà","Lời nói, câu nói","我听懂你的话了","Wǒ tīngdǒng nǐ de huà le","Tôi nghe hiểu lời bạn nói rồi"],[152,"坏","huài","Hỏng, xấu","我的电脑坏了","Wǒ de diànnǎo huài le","Máy tính của tôi bị hỏng rồi"],[153,"还","huán","Trả lại","明天我把书还给你","Míngtiān wǒ bǎ shū huán gěi nǐ","Ngày mai tôi trả sách cho bạn"],[154,"回","huí","Về, quay lại","我晚上七点回家","Wǒ wǎnshang qī diǎn huíjiā","Tôi về nhà lúc 7 giờ tối"],[155,"回答","huídá","Trả lời","请回答这个问题","Qǐng huídá zhège wèntí","Xin hãy trả lời câu hỏi này"],[156,"回到","huídào","Trở về đến","他回到了家乡","Tā huídào le jiāxiāng","Anh ấy đã trở về quê hương"],[157,"回家","huíjiā","Về nhà","下课后我就回家","Xiàkè hòu wǒ jiù huíjiā","Tan học xong tôi liền về nhà"],[158,"回来","huílai","Quay về (hướng người nói)","爸爸回来了","Bàba huílai le","Bố đã quay về rồi"],[159,"回去","huíqu","Quay về (rời xa người nói)","天晚了我该回去了","Tiān wǎn le wǒ gāi huíqu le","Trời muộn rồi tôi nên về thôi"],[160,"会","huì","Biết, sẽ, cuộc họp","我会说一点儿汉语","Wǒ huì shuō yìdiǎnr Hànyǔ","Tôi biết nói một chút tiếng Trung"],[161,"火车","huǒchē","Tàu hỏa","我坐火车去旅游","Wǒ zuò huǒchē qù lǚyóu","Tôi đi tàu hỏa đi du lịch"],[162,"机场","jīchǎng","Sân bay","我去机场接朋友","Wǒ qù jīchǎng jiē péngyou","Tôi ra sân bay đón bạn"],[163,"机票","jīpiào","Vé máy bay","我订好了机票","Wǒ dìng hǎo le jīpiào","Tôi đã đặt xong vé máy bay"],[164,"鸡蛋","jīdàn","Trứng gà","早上我吃了一个鸡蛋","Zǎoshang wǒ chī le yí gè jīdàn","Buổi sáng tôi ăn một quả trứng gà"],[165,"几","jǐ","Mấy, vài","你有几个朋友","Nǐ yǒu jǐ gè péngyou","Bạn có mấy người bạn"],[166,"记","jì","Nhớ, ghi chép","我记住了你的电话","Wǒ jìzhù le nǐ de diànhuà","Tôi đã nhớ số điện thoại của bạn"],[167,"记得","jìde","Nhớ","你还记得我吗","Nǐ hái jìde wǒ ma","Bạn còn nhớ tôi không"],[168,"记住","jìzhù","Ghi nhớ, nhớ kỹ","请记住这个生词","Qǐng jìzhù zhège shēngcí","Hãy ghi nhớ từ mới này"],[169,"家","jiā","Nhà, gia đình","我家有四口人","Wǒ jiā yǒu sì kǒu rén","Nhà tôi có bốn người"],[170,"家里","jiālǐ","Trong nhà, ở nhà","今天我在家里休息","Jīntiān wǒ zài jiālǐ xiūxi","Hôm nay tôi nghỉ ngơi ở nhà"],[171,"家人","jiārén","Người nhà, gia đình","我周末常陪家人","Wǒ zhōumò cháng péi jiārén","Cuối tuần tôi thường ở bên gia đình"],[172,"间","jiān","Gian, phòng (lượng từ)","这里有三间教室","Zhèlǐ yǒu sān jiān jiàoshì","Ở đây có ba phòng học"],[173,"见","jiàn","Gặp, thấy","明天见","Míngtiān jiàn","Ngày mai gặp nhé"],[174,"见面","jiànmiàn","Gặp mặt","我们下午见面吧","Wǒmen xiàwǔ jiànmiàn ba","Buổi chiều chúng ta gặp mặt nhé"],[175,"教","jiāo","Dạy","王老师教我们汉语","Wáng lǎoshī jiāo wǒmen Hànyǔ","Thầy Vương dạy chúng tôi tiếng Trung"],[176,"叫","jiào","Gọi, tên là","我叫小明","Wǒ jiào Xiǎomíng","Tôi tên là Tiểu Minh"],[177,"教学楼","jiàoxuélóu","Tòa nhà giảng đường","前面是教学楼","Qiánmiàn shì jiàoxuélóu","Phía trước là tòa nhà giảng đường"],[178,"姐姐","jiějie","Chị gái","我姐姐很漂亮","Wǒ jiějie hěn piàoliang","Chị gái tôi rất xinh đẹp"],[179,"介绍","jièshào","Giới thiệu","请介绍一下你自己","Qǐng jièshào yíxià nǐ zìjǐ","Hãy giới thiệu một chút về bản thân bạn"],[180,"今年","jīnnián","Năm nay","今年我二十一岁","Jīnnián wǒ èrshíyī suì","Năm nay tôi 21 tuổi"],[181,"今天","jīntiān","Hôm nay","今天星期五","Jīntiān xīngqīwǔ","Hôm nay là thứ Sáu"],[182,"进","jìn","Vào, tiến vào","请进","Qǐng jìn","Mời vào"],[183,"进来","jìnlai","Đi vào (về phía người nói)","外面冷快进来吧","Wàimiàn lěng kuài jìnlai ba","Ngoài trời lạnh mau vào đi"],[184,"进去","jìnqu","Đi vào (rời xa người nói)","我们进去看看吧","Wǒmen jìnqu kànkan ba","Chúng ta vào trong xem thử đi"],[185,"九","jiǔ","Số chín (9)","现在九点了","Xiànzài jiǔ diǎn le","Bây giờ là chín giờ rồi"],[186,"就","jiù","Liền, ngay, chính là","我马上就来","Wǒ mǎshàng jiù lái","Tôi đến ngay đây"],[187,"觉得","juéde","Cảm thấy, thấy rằng","我觉得汉语很有意思","Wǒ juéde Hànyǔ hěn yǒu yìsi","Tôi thấy tiếng Trung rất thú vị"],[188,"开","kāi","Mở, lái xe, bật","我会开车","Wǒ huì kāichē","Tôi biết lái xe"],[189,"开车","kāichē","Lái xe","爸爸开车去上班","Bàba kāichē qù shàngbān","Bố lái xe đi làm"],[190,"开会","kāihuì","Họp, mở cuộc họp","下午两点我们开会","Xiàwǔ liǎng diǎn wǒmen kāihuì","Hai giờ chiều chúng tôi họp"],[191,"开玩笑","kāi wánxiào","Nói đùa","我只是开玩笑的","Wǒ zhǐshì kāi wánxiào de","Tôi chỉ nói đùa thôi"],[192,"看","kàn","Nhìn, xem, đọc","我在看书","Wǒ zài kànshū","Tôi đang đọc sách"],[193,"看病","kànbìng","Khám bệnh","我去医院看病","Wǒ qù yīyuàn kànbìng","Tôi đến bệnh viện khám bệnh"],[194,"看到","kàndào","Nhìn thấy","我看到他了","Wǒ kàndào tā le","Tôi nhìn thấy anh ấy rồi"],[195,"看见","kànjiàn","Nhìn thấy, trông thấy","你看见我的手机了吗","Nǐ kànjiàn wǒ de shǒujī le ma","Bạn có thấy điện thoại của tôi không"],[196,"考","kǎo","Thi, kiểm tra","明天要考汉语","Míngtiān yào kǎo Hànyǔ","Ngày mai phải thi tiếng Trung"],[197,"考试","kǎoshì","Kỳ thi, bài kiểm tra","这次考试不太难","Zhè cì kǎoshì bú tài nán","Kỳ thi lần này không khó lắm"],[198,"渴","kě","Khát","我口渴了","Wǒ kǒukě le","Tôi khát nước rồi"],[199,"课","kè","Bài học, tiết học","上午我有两节课","Shàngwǔ wǒ yǒu liǎng jié kè","Buổi sáng tôi có hai tiết học"],[200,"课本","kèběn","Sách giáo khoa","请带好你的课本","Qǐng dài hǎo nǐ de kèběn","Hãy mang theo sách giáo khoa của bạn"]]},{"name":"Bài 5 (201-250)","words":[[201,"课文","kèwén","Bài khóa","我们一起读课文","Wǒmen yìqǐ dú kèwén","Chúng ta cùng đọc bài khóa"],[202,"口","kǒu","Miệng, nhân khẩu (lượng từ)","你家有几口人","Nǐ jiā yǒu jǐ kǒu rén","Nhà bạn có mấy người"],[203,"块","kuài","Đồng (tệ), miếng, cục","这杯咖啡二十块","Zhè bēi kāfēi èrshí kuài","Cốc cà phê này 20 tệ"],[204,"快","kuài","Nhanh, sắp","快点我们要迟到了","Kuài diǎn wǒmen yào chídào le","Nhanh lên chúng ta sắp muộn rồi"],[205,"来","lái","Đến, tới","欢迎你来我家玩","Huānyíng nǐ lái wǒ jiā wán","Hoan nghênh bạn đến nhà tôi chơi"],[206,"来到","láidào","Đến, tới nơi","欢迎来到中国","Huānyíng láidào Zhōngguó","Chào mừng đến với Trung Quốc"],[207,"老","lǎo","Già, cũ, luôn","他一点儿也不老","Tā yìdiǎnr yě bù lǎo","Ông ấy chẳng già chút nào"],[208,"老人","lǎorén","Người già","我们要帮助老人","Wǒmen yào bāngzhù lǎorén","Chúng ta phải giúp đỡ người già"],[209,"老师","lǎoshī","Thầy giáo, cô giáo","老师讲得很清楚","Lǎoshī jiǎng de hěn qīngchu","Thầy cô giảng rất rõ ràng"],[210,"了","le","Rồi (trợ từ)","我吃完饭了","Wǒ chīwán fàn le","Tôi ăn cơm xong rồi"],[211,"累","lèi","Mệt","今天工作很累","Jīntiān gōngzuò hěn lèi","Hôm nay làm việc rất mệt"],[212,"冷","lěng","Lạnh","冬天非常冷","Dōngtiān fēicháng lěng","Mùa đông rất lạnh"],[213,"里","lǐ","Trong, bên trong","书包里有很多书","Shūbāo lǐ yǒu hěn duō shū","Trong cặp có rất nhiều sách"],[214,"里边","lǐbiān","Bên trong","房间里边很暖和","Fángjiān lǐbiān hěn nuǎnhuo","Bên trong phòng rất ấm áp"],[215,"两","liǎng","Hai (dùng trước lượng từ)","我买了两杯奶茶","Wǒ mǎi le liǎng bēi nǎichá","Tôi đã mua hai cốc trà sữa"],[216,"零","líng","Số không (0)","今天气温零度","Jīntiān qìwēn líng dù","Nhiệt độ hôm nay là 0 độ"],[217,"六","liù","Số sáu (6)","我每天六点起床","Wǒ měitiān liù diǎn qǐchuáng","Mỗi ngày tôi dậy lúc 6 giờ"],[218,"楼","lóu","Tầng, tòa nhà","我家住在五楼","Wǒ jiā zhù zài wǔ lóu","Nhà tôi ở tầng năm"],[219,"楼上","lóushàng","Trên lầu, tầng trên","他在楼上看书","Tā zài lóushàng kànshū","Anh ấy đang đọc sách trên lầu"],[220,"楼下","lóuxià","Dưới lầu, tầng dưới","我在楼下等你","Wǒ zài lóuxià děng nǐ","Tôi đợi bạn ở dưới lầu"],[221,"路","lù","Đường, tuyến xe","这条路很宽","Zhè tiáo lù hěn kuān","Con đường này rất rộng"],[222,"路口","lùkǒu","Ngã tư, giao lộ","前面路口往左拐","Qiánmiàn lùkǒu wǎng zuǒ guǎi","Ngã tư phía trước rẽ trái"],[223,"路上","lùshang","Trên đường","路上小心","Lùshang xiǎoxīn","Đi đường cẩn thận nhé"],[224,"妈妈","māma","Mẹ, má","妈妈做的菜最好吃","Māma zuò de cài zuì hǎochī","Món mẹ nấu là ngon nhất"],[225,"马路","mǎlù","Đường cái, đường lớn","过马路要看红绿灯","Guò mǎlù yào kàn hónglǜdēng","Sang đường phải nhìn đèn giao thông"],[226,"马上","mǎshàng","Lập tức, ngay lập tức","我马上过去","Wǒ mǎshàng guòqù","Tôi qua ngay đây"],[227,"吗","ma","Không (trợ từ nghi vấn)","你是学生吗","Nǐ shì xuésheng ma","Bạn là học sinh phải không"],[228,"买","mǎi","Mua","我想买一件衣服","Wǒ xiǎng mǎi yí jiàn yīfu","Tôi muốn mua một cái áo"],[229,"慢","màn","Chậm","请你说慢一点儿","Qǐng nǐ shuō màn yìdiǎnr","Xin bạn nói chậm một chút"],[230,"忙","máng","Bận","最近你忙不忙","Zuìjìn nǐ máng bu máng","Gần đây bạn có bận không"],[231,"毛","máo","Hào (đơn vị tiền), lông","这个五毛钱","Zhège wǔ máo qián","Cái này năm hào"],[232,"没","méi","Không, chưa","我没去过上海","Wǒ méi qùguo Shànghǎi","Tôi chưa từng đi Thượng Hải"],[233,"没关系","méi guānxi","Không sao đâu","没关系别客气","Méi guānxi bié kèqi","Không sao đâu đừng khách sáo"],[234,"没什么","méi shénme","Không có gì","没什么小事而已","Méi shénme xiǎoshì éryǐ","Không có gì chuyện nhỏ thôi"],[235,"没事儿","méishìr","Không có việc gì, không sao","我没事儿别担心","Wǒ méishìr bié dānxīn","Tôi không sao đừng lo lắng"],[236,"没有","méiyǒu","Không có","我没有时间","Wǒ méiyǒu shíjiān","Tôi không có thời gian"],[237,"妹妹","mèimei","Em gái","我妹妹喜欢画画","Wǒ mèimei xǐhuan huàhuà","Em gái tôi thích vẽ tranh"],[238,"门","mén","Cửa, môn học (lượng từ)","请把门打开","Qǐng bǎ mén dǎkāi","Xin hãy mở cửa ra"],[239,"门口","ménkǒu","Cổng, cửa ra vào","我在学校门口等你","Wǒ zài xuéxiào ménkǒu děng nǐ","Tôi đợi bạn ở cổng trường"],[240,"门票","ménpiào","Vé vào cửa","公园门票十块钱","Gōngyuán ménpiào shí kuài qián","Vé vào cửa công viên 10 tệ"],[241,"们","men","Các, chúng (số nhiều)","同学们大家好","Tóngxuémen dàjiā hǎo","Chào tất cả các bạn học"],[242,"米饭","mǐfàn","Cơm trắng","我喜欢吃米饭","Wǒ xǐhuan chī mǐfàn","Tôi thích ăn cơm"],[243,"面包","miànbāo","Bánh mì","早餐我吃面包喝牛奶","Zǎocān wǒ chī miànbāo hē niúnǎi","Bữa sáng tôi ăn bánh mì uống sữa"],[244,"面条儿","miàntiáor","Mì sợi","中午我们吃面条儿","Zhōngwǔ wǒmen chī miàntiáor","Buổi trưa chúng tôi ăn mì"],[245,"名字","míngzi","Tên","你叫什么名字","Nǐ jiào shénme míngzi","Bạn tên là gì"],[246,"明白","míngbai","Hiểu, rõ","我明白了谢谢你","Wǒ míngbai le xièxie nǐ","Tôi hiểu rồi cảm ơn bạn"],[247,"明年","míngnián","Năm sau","明年我大学毕业","Míngnián wǒ dàxué bìyè","Năm sau tôi tốt nghiệp đại học"],[248,"明天","míngtiān","Ngày mai","明天天气怎么样","Míngtiān tiānqì zěnmeyàng","Thời tiết ngày mai thế nào"],[249,"拿","ná","Cầm, lấy","请你帮我拿一下包","Qǐng nǐ bāng wǒ ná yíxià bāo","Làm ơn cầm giúp tôi cái túi"],[250,"哪","nǎ","Nào","你是哪国人","Nǐ shì nǎ guó rén","Bạn là người nước nào"]]},{"name":"Bài 6 (251-300)","words":[[251,"哪里","nǎlǐ","Ở đâu, nào có","洗手间在哪里","Xǐshǒujiān zài nǎlǐ","Nhà vệ sinh ở đâu"],[252,"哪儿","nǎr","Ở đâu","你去哪儿","Nǐ qù nǎr","Bạn đi đâu thế"],[253,"哪些","nǎxiē","Những nào","你喜欢哪些运动","Nǐ xǐhuan nǎxiē yùndòng","Bạn thích những môn thể thao nào"],[254,"那","nà","Kia, đó, vậy thì","那个人是我老师","Nàge rén shì wǒ lǎoshī","Người kia là thầy giáo của tôi"],[255,"那边","nàbiān","Bên kia","超市在那边","Chāoshì zài nàbiān","Siêu thị ở bên kia"],[256,"那里","nàlǐ","Ở đó, nơi đó","那里风景很美","Nàlǐ fēngjǐng hěn měi","Phong cảnh ở đó rất đẹp"],[257,"那儿","nàr","Ở kia, chỗ đó","我常去那儿喝咖啡","Wǒ cháng qù nàr hē kāfēi","Tôi thường đến đó uống cà phê"],[258,"那些","nàxiē","Những cái kia","那些书都是我的","Nàxiē shū dōu shì wǒ de","Những quyển sách kia đều là của tôi"],[259,"奶","nǎi","Sữa","孩子喜欢喝奶","Háizi xǐhuan hē nǎi","Trẻ con thích uống sữa"],[260,"奶奶","nǎinai","Bà nội","奶奶今年七十岁了","Nǎinai jīnnián qīshí suì le","Bà nội năm nay 70 tuổi rồi"],[261,"男","nán","Nam, con trai","他是个男学生","Tā shì gè nán xuésheng","Cậu ấy là nam sinh"],[262,"男孩儿","nánháir","Bé trai, cậu bé","那个男孩儿很聪明","Nàge nánháir hěn cōngming","Cậu bé kia rất thông minh"],[263,"男朋友","nánpéngyou","Bạn trai","她和男朋友去看电影","Tā hé nánpéngyou qù kàn diànyǐng","Cô ấy đi xem phim cùng bạn trai"],[264,"男人","nánrén","Đàn ông","那个男人很热心","Nàge nánrén hěn rèxīn","Người đàn ông kia rất nhiệt tình"],[265,"男生","nánshēng","Nam sinh","我们班男生很多","Wǒmen bān nánshēng hěn duō","Lớp chúng tôi có rất nhiều nam sinh"],[266,"南","nán","Phương Nam","南方天气比较暖和","Nánfāng tiānqì bǐjiào nuǎnhuo","Thời tiết phương Nam khá ấm áp"],[267,"南边","nánbiān","Phía Nam","宿舍在食堂南边","Sùshè zài shítáng nánbiān","Ký túc xá ở phía Nam nhà ăn"],[268,"难","nán","Khó","这道题有点儿难","Zhè dào tí yǒudiǎnr nán","Câu hỏi này hơi khó một chút"],[269,"呢","ne","Thế, nhỉ, đang (trợ từ)","我很好你呢","Wǒ hěn hǎo nǐ ne","Tôi rất khỏe còn bạn thì sao"],[270,"能","néng","Có thể","你能帮我吗","Nǐ néng bāng wǒ ma","Bạn có thể giúp tôi không"],[271,"你","nǐ","Bạn, anh, chị","你好吗","Nǐ hǎo ma","Bạn có khỏe không"],[272,"你们","nǐmen","Các bạn","你们去哪儿玩","Nǐmen qù nǎr wán","Các bạn đi đâu chơi thế"],[273,"年","nián","Năm","一年有十二个月","Yì nián yǒu shíèr gè yuè","Một năm có 12 tháng"],[274,"您","nín","Ngài, ông, bà (kính trọng)","您好请问您找谁","Nín hǎo qǐngwèn nín zhǎo shéi","Chào ngài xin hỏi ngài tìm ai"],[275,"牛奶","niúnǎi","Sữa bò","我每天喝一杯牛奶","Wǒ měitiān hē yì bēi niúnǎi","Mỗi ngày tôi uống một cốc sữa bò"],[276,"女","nǚ","Nữ, con gái","她是一位女老师","Tā shì yí wèi nǚ lǎoshī","Cô ấy là một nữ giáo viên"],[277,"女儿","nǚér","Con gái","她的女儿很可爱","Tā de nǚér hěn kěài","Con gái cô ấy rất đáng yêu"],[278,"女孩儿","nǚháir","Bé gái, cô bé","那个女孩儿在笑","Nàge nǚháir zài xiào","Cô bé kia đang cười"],[279,"女朋友","nǚpéngyou","Bạn gái","我给女朋友买了礼物","Wǒ gěi nǚpéngyou mǎi le lǐwù","Tôi đã mua quà cho bạn gái"],[280,"女人","nǚrén","Phụ nữ","那个女人是我阿姨","Nàge nǚrén shì wǒ āyí","Người phụ nữ kia là dì của tôi"],[281,"女生","nǚshēng","Nữ sinh","这个专业女生很少","Zhège zhuānyè nǚshēng hěn shǎo","Ngành này có rất ít nữ sinh"],[282,"旁边","pángbiān","Bên cạnh","银行在学校旁边","Yínháng zài xuéxiào pángbiān","Ngân hàng ở bên cạnh trường học"],[283,"跑","pǎo","Chạy","我每天早上跑步","Wǒ měitiān zǎoshang pǎobù","Mỗi sáng tôi đều chạy bộ"],[284,"朋友","péngyou","Bạn bè","我有很多好朋友","Wǒ yǒu hěn duō hǎo péngyou","Tôi có rất nhiều bạn tốt"],[285,"票","piào","Vé","我买了两张电影票","Wǒ mǎi le liǎng zhāng diànyǐngpiào","Tôi đã mua hai vé xem phim"],[286,"七","qī","Số bảy (7)","一周有七天","Yì zhōu yǒu qī tiān","Một tuần có bảy ngày"],[287,"起","qǐ","Dậy, lên","你几点起","Nǐ jǐ diǎn qǐ","Mấy giờ bạn dậy"],[288,"起床","qǐchuáng","Thức dậy, ra khỏi giường","我早上六点起床","Wǒ zǎoshang liù diǎn qǐchuáng","Buổi sáng tôi thức dậy lúc 6 giờ"],[289,"起来","qǐlái","Đứng dậy, thức dậy","天亮了快起来吧","Tiān liàng le kuài qǐlái ba","Trời sáng rồi mau dậy thôi"],[290,"汽车","qìchē","Ô tô, xe hơi","路上汽车很多","Lùshang qìchē hěn duō","Trên đường có rất nhiều ô tô"],[291,"前","qián","Trước, phía trước","三天前我见过他","Sān tiān qián wǒ jiànguo tā","Ba ngày trước tôi đã gặp anh ấy"],[292,"前边","qiánbiān","Phía trước, đằng trước","前边就是车站","Qiánbiān jiùshì chēzhàn","Phía trước chính là bến xe"],[293,"前天","qiántiān","Hôm kia","前天下了大雨","Qiántiān xià le dàyǔ","Hôm kia trời mưa to"],[294,"钱","qián","Tiền","我忘带钱了","Wǒ wàng dài qián le","Tôi quên mang tiền rồi"],[295,"钱包","qiánbāo","Ví tiền","我的钱包在包里","Wǒ de qiánbāo zài bāo lǐ","Ví tiền của tôi ở trong túi"],[296,"请","qǐng","Mời, xin hãy","请坐","Qǐng zuò","Mời ngồi"],[297,"请假","qǐngjià","Xin nghỉ phép","他生病了所以请假了","Tā shēngbìng le suǒyǐ qǐngjià le","Anh ấy bị ốm nên đã xin nghỉ"],[298,"请进","qǐngjìn","Mời vào","请进别客气","Qǐngjìn bié kèqi","Mời vào đừng khách sáo"],[299,"请问","qǐngwèn","Xin hỏi","请问去车站怎么走","Qǐngwèn qù chēzhàn zěnme zǒu","Xin hỏi đi ra bến xe đi thế nào"],[300,"请坐","qǐngzuò","Mời ngồi","请坐喝杯茶吧","Qǐngzuò hē bēi chá ba","Mời ngồi uống cốc trà nhé"]]},{"name":"Bài 7 (301-350)","words":[[301,"球","qiú","Quả bóng","我们一起踢球吧","Wǒmen yìqǐ tīqiú ba","Chúng ta cùng đá bóng nhé"],[302,"去","qù","Đi","明天我去学校","Míngtiān wǒ qù xuéxiào","Ngày mai tôi đi đến trường"],[303,"去年","qùnián","Năm ngoái","去年我去过下龙湾","Qùnián wǒ qùguo Xiàlóngwān","Năm ngoái tôi đã đi vịnh Hạ Long"],[304,"热","rè","Nóng","夏天非常热","Xiàtiān fēicháng rè","Mùa hè rất nóng"],[305,"人","rén","Người","公园里人很多","Gōngyuán lǐ rén hěn duō","Trong công viên có rất nhiều người"],[306,"认识","rènshi","Quen biết, nhận biết","我认识这个汉字","Wǒ rènshi zhège Hànzì","Tôi nhận biết chữ Hán này"],[307,"认真","rènzhēn","Chăm chỉ, nghiêm túc","他学习非常认真","Tā xuéxí fēicháng rènzhēn","Anh ấy học tập rất chăm chỉ"],[308,"日","rì","Ngày, mặt trời","今天是十月四日","Jīntiān shì shíyuè sì rì","Hôm nay là ngày 4 tháng 10"],[309,"日期","rìqī","Ngày tháng","请写上今天的日期","Qǐng xiěshàng jīntiān de rìqī","Hãy viết ngày tháng hôm nay lên"],[310,"肉","ròu","Thịt","我喜欢吃烤肉","Wǒ xǐhuan chī kǎoròu","Tôi thích ăn thịt nướng"],[311,"三","sān","Số ba (3)","我有三支笔","Wǒ yǒu sān zhī bǐ","Tôi có ba cái bút"],[312,"山","shān","Núi","周末我们去爬山","Zhōumò wǒmen qù páshān","Cuối tuần chúng tôi đi leo núi"],[313,"商场","shāngchǎng","Trung tâm thương mại","我去商场买鞋","Wǒ qù shāngchǎng mǎi xié","Tôi đi trung tâm thương mại mua giày"],[314,"商店","shāngdiàn","Cửa hàng","这家商店卖水果","Zhè jiā shāngdiàn mài shuǐguǒ","Cửa hàng này bán hoa quả"],[315,"上","shàng","Trên, lên, đi (học/làm)","桌子上有一杯水","Zhuōzi shàng yǒu yì bēi shuǐ","Trên bàn có một cốc nước"],[316,"上班","shàngbān","Đi làm","我八点去上班","Wǒ bā diǎn qù shàngbān","Tôi đi làm lúc tám giờ"],[317,"上边","shàngbiān","Bên trên, phía trên","上边写着我的名字","Shàngbiān xiězhe wǒ de míngzi","Bên trên có viết tên của tôi"],[318,"上车","shàngchē","Lên xe","大家请上车","Dàjiā qǐng shàngchē","Mọi người mời lên xe"],[319,"上次","shàngcì","Lần trước","上次我们在这里见过","Shàngcì wǒmen zài zhèlǐ jiànguo","Lần trước chúng ta đã gặp ở đây"],[320,"上课","shàngkè","Lên lớp, vào học","现在开始上课","Xiànzài kāishǐ shàngkè","Bây giờ bắt đầu vào học"],[321,"上网","shàngwǎng","Lên mạng","我用电脑上网查资料","Wǒ yòng diànnǎo shàngwǎng chá zīliào","Tôi dùng máy tính lên mạng tra tài liệu"],[322,"上午","shàngwǔ","Buổi sáng","上午我在图书馆","Shàngwǔ wǒ zài túshūguǎn","Buổi sáng tôi ở thư viện"],[323,"上学","shàngxué","Đi học","妹妹每天走路去上学","Mèimei měitiān zǒulù qù shàngxué","Em gái mỗi ngày đi bộ đi học"],[324,"少","shǎo","Ít","今天人比较少","Jīntiān rén bǐjiào shǎo","Hôm nay người khá ít"],[325,"谁","shéi","Ai","外面是谁","Wàimiàn shì shéi","Bên ngoài là ai thế"],[326,"身上","shēnshang","Trên người","我身上没带现金","Wǒ shēnshang méi dài xiànjīn","Trên người tôi không mang tiền mặt"],[327,"身体","shēntǐ","Sức khỏe, cơ thể","祝你身体健康","Zhù nǐ shēntǐ jiànkāng","Chúc bạn sức khỏe dồi dào"],[328,"什么","shénme","Cái gì","这是什么","Zhè shì shénme","Đây là cái gì"],[329,"生病","shēngbìng","Bị ốm, đổ bệnh","天冷了小心别生病","Tiān lěng le xiǎoxīn bié shēngbìng","Trời lạnh rồi cẩn thận kẻo ốm"],[330,"生气","shēngqì","Tức giận, giận dữ","对不起别生气了","Duìbuqǐ bié shēngqì le","Xin lỗi đừng giận nữa nhé"],[331,"生日","shēngrì","Sinh nhật","祝你生日快乐","Zhù nǐ shēngrì kuàilè","Chúc mừng sinh nhật bạn"],[332,"十","shí","Số mười (10)","我买了十个苹果","Wǒ mǎi le shí gè píngguǒ","Tôi đã mua mười quả táo"],[333,"时候","shíhou","Lúc, khi","你什么时候回来","Nǐ shénme shíhou huílai","Khi nào bạn quay về"],[334,"时间","shíjiān","Thời gian","时间过得真快","Shíjiān guò de zhēn kuài","Thời gian trôi thật nhanh"],[335,"事","shì","Việc, chuyện","我有点儿事要先走","Wǒ yǒudiǎnr shì yào xiān zǒu","Tôi có chút việc phải đi trước"],[336,"试","shì","Thử","我可以试一下吗","Wǒ kěyǐ shì yíxià ma","Tôi có thể thử một chút không"],[337,"是","shì","Là","我是越南人","Wǒ shì Yuènán rén","Tôi là người Việt Nam"],[338,"是不是","shìbushì","Có phải... không","你是不是累了","Nǐ shìbushì lèi le","Có phải bạn mệt rồi không"],[339,"手","shǒu","Tay","吃饭前要洗手","Chīfàn qián yào xǐshǒu","Trước khi ăn cơm phải rửa tay"],[340,"手机","shǒujī","Điện thoại di động","我的手机响了","Wǒ de shǒujī xiǎng le","Điện thoại của tôi đổ chuông rồi"],[341,"书","shū","Sách","我喜欢看漫画书","Wǒ xǐhuan kàn mànhuàshū","Tôi thích đọc truyện tranh"],[342,"书包","shūbāo","Cặp sách, ba lô","我的书包很重","Wǒ de shūbāo hěn zhòng","Cặp sách của tôi rất nặng"],[343,"书店","shūdiàn","Hiệu sách","学校旁边有家书店","Xuéxiào pángbiān yǒu jiā shūdiàn","Bên cạnh trường học có một hiệu sách"],[344,"树","shù","Cây","公园里有很多大树","Gōngyuán lǐ yǒu hěn duō dàshù","Trong công viên có rất nhiều cây lớn"],[345,"水","shuǐ","Nước","请多喝热水","Qǐng duō hē rèshuǐ","Hãy uống nhiều nước ấm"],[346,"水果","shuǐguǒ","Hoa quả, trái cây","我每天都吃水果","Wǒ měitiān dōu chī shuǐguǒ","Mỗi ngày tôi đều ăn hoa quả"],[347,"睡","shuì","Ngủ","昨晚我睡得很香","Zuówǎn wǒ shuì de hěn xiāng","Tối qua tôi ngủ rất ngon"],[348,"睡觉","shuìjiào","Đi ngủ","晚上十一点我睡觉","Wǎnshang shíyī diǎn wǒ shuìjiào","11 giờ tối tôi đi ngủ"],[349,"说","shuō","Nói","你会说英语吗","Nǐ huì shuō Yīngyǔ ma","Bạn có biết nói tiếng Anh không"],[350,"说话","shuōhuà","Nói chuyện","图书馆里不要大声说话","Túshūguǎn lǐ búyào dàshēng shuōhuà","Trong thư viện đừng nói chuyện to"]]},{"name":"Bài 8 (351-400)","words":[[351,"四","sì","Số bốn (4)","一年有四个季节","Yì nián yǒu sì gè jìjié","Một năm có bốn mùa"],[352,"送","sòng","Tặng, tiễn, giao","我送你去车站吧","Wǒ sòng nǐ qù chēzhàn ba","Để tôi tiễn bạn ra bến xe nhé"],[353,"岁","suì","Tuổi","你今年多大岁数","Nǐ jīnnián duō dà suìshu","Năm nay bạn bao nhiêu tuổi"],[354,"他","tā","Anh ấy, ông ấy","他是我的好朋友","Tā shì wǒ de hǎo péngyou","Anh ấy là bạn thân của tôi"],[355,"他们","tāmen","Họ, bọn họ","他们正在踢足球","Tāmen zhèngzài tī zúqiú","Họ đang đá bóng"],[356,"她","tā","Cô ấy, bà ấy","她是我们的英语老师","Tā shì wǒmen de Yīngyǔ lǎoshī","Cô ấy là giáo viên tiếng Anh của chúng tôi"],[357,"她们","tāmen","Các cô ấy","她们一起去逛街了","Tāmen yìqǐ qù guàngjiē le","Các cô ấy đi dạo phố cùng nhau rồi"],[358,"太","tài","Quá, lắm","今天太冷了","Jīntiān tài lěng le","Hôm nay lạnh quá"],[359,"天","tiān","Trời, ngày","天黑了快回家吧","Tiān hēi le kuài huíjiā ba","Trời tối rồi mau về nhà thôi"],[360,"天气","tiānqì","Thời tiết","今天的天气很舒服","Jīntiān de tiānqì hěn shūfu","Thời tiết hôm nay rất dễ chịu"],[361,"听","tīng","Nghe","我喜欢听音乐","Wǒ xǐhuan tīng yīnyuè","Tôi thích nghe nhạc"],[362,"听到","tīngdào","Nghe thấy","你听到那个声音了吗","Nǐ tīngdào nàge shēngyīn le ma","Bạn có nghe thấy âm thanh kia không"],[363,"听见","tīngjiàn","Nghe thấy","我听见有人敲门","Wǒ tīngjiàn yǒurén qiāomén","Tôi nghe thấy có người gõ cửa"],[364,"听写","tīngxiě","Nghe viết (chính tả)","明天汉语课要听写","Míngtiān Hànyǔ kè yào tīngxiě","Ngày mai giờ tiếng Trung có bài nghe viết"],[365,"同学","tóngxué","Bạn học","他是我的大学同学","Tā shì wǒ de dàxué tóngxué","Cậu ấy là bạn học đại học của tôi"],[366,"图书馆","túshūguǎn","Thư viện","下午我去图书馆自习","Xiàwǔ wǒ qù túshūguǎn zìxí","Buổi chiều tôi ra thư viện tự học"],[367,"外","wài","Ngoài, bên ngoài","门外站着一个人","Ménwài zhànzhe yí gè rén","Ngoài cửa có một người đang đứng"],[368,"外边","wàibiān","Bên ngoài","外边下雨了","Wàibiān xiàyǔ le","Bên ngoài trời mưa rồi"],[369,"外国","wàiguó","Nước ngoài","我交了一个外国朋友","Wǒ jiāo le yí gè wàiguó péngyou","Tôi kết bạn với một người nước ngoài"],[370,"外语","wàiyǔ","Ngoại ngữ","学好外语很有用","Xuéhǎo wàiyǔ hěn yǒuyòng","Học giỏi ngoại ngữ rất có ích"],[371,"玩儿","wánr","Chơi","周末我们去公园玩儿","Zhōumò wǒmen qù gōngyuán wánr","Cuối tuần chúng tôi đi công viên chơi"],[372,"晚","wǎn","Muộn, tối","今天我回来得很晚","Jīntiān wǒ huílai de hěn wǎn","Hôm nay tôi về rất muộn"],[373,"晚饭","wǎnfàn","Bữa tối, cơm tối","晚上六点吃晚饭","Wǎnshang liù diǎn chī wǎnfàn","Sáu giờ tối ăn cơm tối"],[374,"晚上","wǎnshang","Buổi tối","晚上好","Wǎnshang hǎo","Chào buổi tối"],[375,"网上","wǎngshàng","Trên mạng","我在网上买了一本书","Wǒ zài wǎngshàng mǎi le yì běn shū","Tôi mua một quyển sách trên mạng"],[376,"网友","wǎngyǒu","Bạn trên mạng","我认识了很多网友","Wǒ rènshi le hěn duō wǎngyǒu","Tôi quen rất nhiều bạn trên mạng"],[377,"忘","wàng","Quên","我忘带钥匙了","Wǒ wàng dài yàoshi le","Tôi quên mang chìa khóa rồi"],[378,"忘记","wàngjì","Quên mất","别忘记明天的会议","Bié wàngjì míngtiān de huìyì","Đừng quên cuộc họp ngày mai nhé"],[379,"问","wèn","Hỏi","不懂就问老师","Bù dǒng jiù wèn lǎoshī","Không hiểu thì hỏi thầy cô"],[380,"我","wǒ","Tôi, tớ, mình","我喜欢喝咖啡","Wǒ xǐhuan hē kāfēi","Tôi thích uống cà phê"],[381,"我们","wǒmen","Chúng tôi, chúng ta","我们一起努力吧","Wǒmen yìqǐ nǔlì ba","Chúng ta cùng cố gắng nhé"],[382,"五","wǔ","Số năm (5)","现在五点钟","Xiànzài wǔ diǎnzhōng","Bây giờ là năm giờ"],[383,"午饭","wǔfàn","Bữa trưa, cơm trưa","中午十二点吃午饭","Zhōngwǔ shíèr diǎn chī wǔfàn","12 giờ trưa ăn cơm trưa"],[384,"西","xī","Phương Tây","太阳从西边落下","Tàiyáng cóng xībiān luòxià","Mặt trời lặn ở phía Tây"],[385,"西边","xībiān","Phía Tây","饭店在车站西边","Fàndiàn zài chēzhàn xībiān","Nhà hàng ở phía Tây bến xe"],[386,"洗","xǐ","Rửa, giặt","我每天自己洗衣服","Wǒ měitiān zìjǐ xǐ yīfu","Mỗi ngày tôi tự giặt quần áo"],[387,"洗手间","xǐshǒujiān","Nhà vệ sinh","请问洗手间在哪儿","Qǐngwèn xǐshǒujiān zài nǎr","Xin hỏi nhà vệ sinh ở đâu"],[388,"喜欢","xǐhuan","Thích","我很喜欢运动","Wǒ hěn xǐhuan yùndòng","Tôi rất thích thể thao"],[389,"下","xià","Dưới, xuống, sau","桌子下有一只猫","Zhuōzi xià yǒu yì zhī māo","Dưới bàn có một con mèo"],[390,"下班","xiàbān","Tan làm","爸爸六点下班","Bàba liù diǎn xiàbān","Bố tan làm lúc sáu giờ"],[391,"下边","xiàbiān","Bên dưới, phía dưới","请看下边的例句","Qǐng kàn xiàbiān de lìjù","Hãy xem câu ví dụ bên dưới"],[392,"下车","xiàchē","Xuống xe","下一站我要下车","Xià yí zhàn wǒ yào xiàchē","Trạm sau tôi cần xuống xe"],[393,"下次","xiàcì","Lần sau","下次我们再一起吃饭","Xiàcì wǒmen zài yìqǐ chīfàn","Lần sau chúng ta lại ăn cơm cùng nhau"],[394,"下课","xiàkè","Tan học, hết tiết","下课后我们去打羽毛球","Xiàkè hòu wǒmen qù dǎ yǔmáoqiú","Tan học xong chúng tôi đi đánh cầu lông"],[395,"下午","xiàwǔ","Buổi chiều","下午我有实验课","Xiàwǔ wǒ yǒu shíyànkè","Buổi chiều tôi có tiết thực hành"],[396,"下雨","xiàyǔ","Trời mưa","外边正在下雨","Wàibiān zhèngzài xiàyǔ","Bên ngoài trời đang mưa"],[397,"先","xiān","Trước","你先走我一会儿来","Nǐ xiān zǒu wǒ yíhuìr lái","Bạn đi trước đi tôi đến sau một lát"],[398,"先生","xiānsheng","Ông, ngài, chồng","王先生你好","Wáng xiānsheng nǐ hǎo","Chào ông Vương"],[399,"现在","xiànzài","Bây giờ, hiện tại","我现在在宿舍","Wǒ xiànzài zài sùshè","Bây giờ tôi đang ở ký túc xá"],[400,"想","xiǎng","Muốn, nhớ, nghĩ","我想去旅游","Wǒ xiǎng qù lǚyóu","Tôi muốn đi du lịch"]]},{"name":"Bài 9 (401-450)","words":[[401,"小","xiǎo","Nhỏ, bé","这只小狗很可爱","Zhè zhī xiǎogǒu hěn kěài","Chú chó nhỏ này rất đáng yêu"],[402,"小孩儿","xiǎoháir","Trẻ con, đứa trẻ","小孩儿喜欢吃糖","Xiǎoháir xǐhuan chī táng","Trẻ con thích ăn kẹo"],[403,"小姐","xiǎojie","Cô, tiểu thư","李小姐在办公室吗","Lǐ xiǎojie zài bàngōngshì ma","Cô Lý có ở văn phòng không"],[404,"小朋友","xiǎopéngyou","Các bạn nhỏ, trẻ em","小朋友们早上好","Xiǎopéngyoumen zǎoshang hǎo","Chào buổi sáng các bạn nhỏ"],[405,"小时","xiǎoshí","Tiếng đồng hồ, giờ","我每天玩一个小时游戏","Wǒ měitiān wán yí gè xiǎoshí yóuxì","Mỗi ngày tôi chơi game một tiếng"],[406,"小学","xiǎoxué","Trường tiểu học","我弟弟上小学三年级","Wǒ dìdi shàng xiǎoxué sān niánjí","Em trai tôi học lớp 3 tiểu học"],[407,"小学生","xiǎoxuéshēng","Học sinh tiểu học","他是一名小学生","Tā shì yì míng xiǎoxuéshēng","Cậu bé là một học sinh tiểu học"],[408,"笑","xiào","Cười","大家听完都笑了","Dàjiā tīngwán dōu xiào le","Mọi người nghe xong đều cười"],[409,"写","xiě","Viết","我在写作业","Wǒ zài xiě zuòyè","Tôi đang viết bài tập"],[410,"谢谢","xièxie","Cảm ơn","非常谢谢你的帮助","Fēicháng xièxie nǐ de bāngzhù","Rất cảm ơn sự giúp đỡ của bạn"],[411,"新","xīn","Mới","我买了一部新手机","Wǒ mǎi le yí bù xīn shǒujī","Tôi đã mua một chiếc điện thoại mới"],[412,"新年","xīnnián","Năm mới","祝你新年快乐","Zhù nǐ xīnnián kuàilè","Chúc bạn năm mới vui vẻ"],[413,"星期","xīngqī","Tuần, thứ","一个星期有七天","Yí gè xīngqī yǒu qī tiān","Một tuần có bảy ngày"],[414,"星期日","xīngqīrì","Chủ nhật","星期日我们去吃火锅","Xīngqīrì wǒmen qù chī huǒguō","Chủ nhật chúng ta đi ăn lẩu nhé"],[415,"星期天","xīngqītiān","Chủ nhật","星期天我不用上课","Xīngqītiān wǒ búyòng shàngkè","Chủ nhật tôi không phải đi học"],[416,"行","xíng","Được, ổn","明天见面行吗","Míngtiān jiànmiàn xíng ma","Ngày mai gặp nhau được không"],[417,"休息","xiūxi","Nghỉ ngơi","累了就休息一会儿吧","Lèi le jiù xiūxi yíhuìr ba","Mệt rồi thì nghỉ ngơi một lát đi"],[418,"学","xué","Học","我刚开始学汉语","Wǒ gāng kāishǐ xué Hànyǔ","Tôi mới bắt đầu học tiếng Trung"],[419,"学生","xuésheng","Học sinh, sinh viên","我是工科学生","Wǒ shì gōngkē xuésheng","Tôi là sinh viên ngành kỹ thuật"],[420,"学习","xuéxí","Học tập","我们要好好学习","Wǒmen yào hǎohǎo xuéxí","Chúng ta phải học tập thật tốt"],[421,"学校","xuéxiào","Trường học","我们的学校很大","Wǒmen de xuéxiào hěn dà","Trường học của chúng tôi rất rộng"],[422,"学院","xuéyuàn","Học viện, khoa","我在自动化学院学习","Wǒ zài zìdònghuà xuéyuàn xuéxí","Tôi học ở khoa Tự động hóa"],[423,"要","yào","Cần, muốn, phải, sắp","我要一杯冰咖啡","Wǒ yào yì bēi bīng kāfēi","Tôi muốn một cốc cà phê đá"],[424,"爷爷","yéye","Ông nội","爷爷每天早起散步","Yéye měitiān zǎoqǐ sànbù","Ông nội mỗi ngày dậy sớm đi dạo"],[425,"也","yě","Cũng","我也喜欢踢足球","Wǒ yě xǐhuan tī zúqiú","Tôi cũng thích đá bóng"],[426,"页","yè","Trang (sách)","请翻到第十页","Qǐng fāndào dì shí yè","Hãy lật đến trang số mười"],[427,"一","yī","Số một (1)","我只有一个姐姐","Wǒ zhǐ yǒu yí gè jiějie","Tôi chỉ có một người chị gái"],[428,"衣服","yīfu","Quần áo","我喜欢穿舒服的衣服","Wǒ xǐhuan chuān shūfu de yīfu","Tôi thích mặc quần áo thoải mái"],[429,"医生","yīshēng","Bác sĩ","医生让我多休息","Yīshēng ràng wǒ duō xiūxi","Bác sĩ bảo tôi nghỉ ngơi nhiều hơn"],[430,"医院","yīyuàn","Bệnh viện","医院在学校对面","Yīyuàn zài xuéxiào duìmiàn","Bệnh viện ở đối diện trường học"],[431,"一半","yíbàn","Một nửa","这个项目完成了一半","Zhège xiàngmù wánchéng le yíbàn","Dự án này đã hoàn thành một nửa"],[432,"一会儿","yíhuìr","Một lát, một chốc","请等我一会儿","Qǐng děng wǒ yíhuìr","Xin đợi tôi một lát"],[433,"一块儿","yíkuàir","Cùng nhau","我们一块儿去吃饭吧","Wǒmen yíkuàir qù chīfàn ba","Chúng ta cùng nhau đi ăn cơm nhé"],[434,"一下儿","yíxiàr","Một chút, một lát","请帮我看一下儿","Qǐng bāng wǒ kàn yíxiàr","Làm ơn xem giúp tôi một chút"],[435,"一样","yíyàng","Giống nhau, như nhau","这两本书一样贵","Zhè liǎng běn shū yíyàng guì","Hai quyển sách này đắt như nhau"],[436,"一边","yìbiān","Vừa... vừa..., một bên","我喜欢一边喝茶一边看书","Wǒ xǐhuan yìbiān hēchá yìbiān kànshū","Tôi thích vừa uống trà vừa đọc sách"],[437,"一点儿","yìdiǎnr","Một chút, một ít","我会说一点儿中文","Wǒ huì shuō yìdiǎnr Zhōngwén","Tôi biết nói một chút tiếng Trung"],[438,"一起","yìqǐ","Cùng nhau","周末我们一起看电影","Zhōumò wǒmen yìqǐ kàn diànyǐng","Cuối tuần chúng ta cùng xem phim"],[439,"一些","yìxiē","Một vài, một số","桌上放着一些水果","Zhuōshang fàngzhe yìxiē shuǐguǒ","Trên bàn để một ít hoa quả"],[440,"用","yòng","Dùng, sử dụng","我习惯用筷子吃饭","Wǒ xíguàn yòng kuàizi chīfàn","Tôi quen dùng đũa ăn cơm"],[441,"有","yǒu","Có","我有一个好主意","Wǒ yǒu yí gè hǎo zhǔyi","Tôi có một ý kiến hay"],[442,"有的","yǒude","Có người, có cái","同学们有的看书有的聊天","Tóngxuémen yǒude kànshū yǒude liáotiān","Các bạn học có người đọc sách có người nói chuyện"],[443,"有名","yǒumíng","Nổi tiếng","谅山烤猪非常有名","Liàngshān kǎozhū fēicháng yǒumíng","Lợn quay Lạng Sơn rất nổi tiếng"],[444,"有时候","yǒushíhou","Có lúc, thỉnh thoảng","有时候我在家自己做饭","Yǒushíhou wǒ zài jiā zìjǐ zuòfàn","Thỉnh thoảng tôi tự nấu cơm ở nhà"],[445,"有些","yǒuxiē","Có một số, hơi","今天天气有些冷","Jīntiān tiānqì yǒuxiē lěng","Thời tiết hôm nay hơi lạnh"],[446,"有用","yǒuyòng","Có ích, hữu dụng","这本书非常有用","Zhè běn shū fēicháng yǒuyòng","Quyển sách này rất hữu ích"],[447,"右","yòu","Phải, bên phải","请往右看","Qǐng wǎng yòu kàn","Hãy nhìn sang bên phải"],[448,"右边","yòubiān","Bên phải","我的座位在右边","Wǒ de zuòwèi zài yòubiān","Chỗ ngồi của tôi ở bên phải"],[449,"雨","yǔ","Mưa","雨停了我们走吧","Yǔ tíng le wǒmen zǒu ba","Mưa tạnh rồi chúng ta đi thôi"],[450,"元","yuán","Đồng (Nhân dân tệ)","这件毛衣一百元","Zhè jiàn máoyī yìbǎi yuán","Chiếc áo len này 100 tệ"]]},{"name":"Bài 10 (451-500)","words":[[451,"远","yuǎn","Xa","我家离学校不远","Wǒ jiā lí xuéxiào bù yuǎn","Nhà tôi cách trường không xa"],[452,"月","yuè","Tháng, mặt trăng","十月是我的生日月","Shíyuè shì wǒ de shēngrì yuè","Tháng 10 là tháng sinh nhật của tôi"],[453,"再","zài","Lại, thêm lần nữa","请再说一遍","Qǐng zài shuō yí biàn","Xin hãy nói lại một lần nữa"],[454,"再见","zàijiàn","Tạm biệt","老师再见","Lǎoshī zàijiàn","Em chào thầy cô ạ"],[455,"在","zài","Ở, tại, đang","我在咖啡馆学习","Wǒ zài kāfēiguǎn xuéxí","Tôi đang học ở quán cà phê"],[456,"在家","zàijiā","Ở nhà","周末我喜欢在家听歌","Zhōumò wǒ xǐhuan zàijiā tīnggē","Cuối tuần tôi thích ở nhà nghe nhạc"],[457,"早","zǎo","Sớm","你今天来得真早","Nǐ jīntiān lái de zhēn zǎo","Hôm nay bạn đến thật sớm"],[458,"早饭","zǎofàn","Bữa sáng, cơm sáng","别忘了吃早饭","Bié wàng le chī zǎofàn","Đừng quên ăn sáng nhé"],[459,"早上","zǎoshang","Buổi sáng sớm","早上空气很新鲜","Zǎoshang kōngqì hěn xīnxiān","Không khí buổi sáng rất trong lành"],[460,"怎么","zěnme","Thế nào, làm sao","这个字怎么读","Zhège zì zěnme dú","Chữ này đọc thế nào"],[461,"站","zhàn","Đứng, trạm, bến","请在这里站一下","Qǐng zài zhèlǐ zhàn yíxià","Xin hãy đứng ở đây một chút"],[462,"找","zhǎo","Tìm, trả lại tiền thừa","我在找我的钥匙","Wǒ zài zhǎo wǒ de yàoshi","Tôi đang tìm chìa khóa của mình"],[463,"找到","zhǎodào","Tìm thấy","我终于找到那本书了","Wǒ zhōngyú zhǎodào nà běn shū le","Cuối cùng tôi cũng tìm thấy quyển sách đó rồi"],[464,"这","zhè","Đây, này","这是我写的笔记","Zhè shì wǒ xiě de bǐjì","Đây là ghi chép tôi viết"],[465,"这边","zhèbiān","Bên này","请往这边走","Qǐng wǎng zhèbiān zǒu","Mời đi lối bên này"],[466,"这里","zhèlǐ","Ở đây, nơi này","这里很安静适合学习","Zhèlǐ hěn ānjìng shìhé xuéxí","Ở đây rất yên tĩnh thích hợp để học"],[467,"这儿","zhèr","Ở đây","请坐在这儿","Qǐng zuò zài zhèr","Mời ngồi ở đây"],[468,"这些","zhèxiē","Những cái này","这些生词我都背会了","Zhèxiē shēngcí wǒ dōu bèihuì le","Những từ mới này tôi đều học thuộc rồi"],[469,"着","zhe","Đang (trợ từ trạng thái)","门开着呢","Mén kāizhe ne","Cửa đang mở đấy"],[470,"真","zhēn","Thật, thật sự","今天真高兴","Jīntiān zhēn gāoxìng","Hôm nay thật vui"],[471,"真的","zhēnde","Thật đấy, thật không","你说的是真的吗","Nǐ shuō de shì zhēnde ma","Lời bạn nói có thật không"],[472,"正","zhèng","Đang, đúng lúc","我正想给你打电话","Wǒ zhèng xiǎng gěi nǐ dǎ diànhuà","Tôi đang định gọi điện cho bạn"],[473,"正在","zhèngzài","Đang","他正在写程序","Tā zhèngzài xiě chéngxù","Anh ấy đang viết chương trình"],[474,"知道","zhīdào","Biết","我知道这个地方","Wǒ zhīdào zhège dìfang","Tôi biết nơi này"],[475,"知识","zhīshi","Kiến thức, tri thức","多读书可以增加知识","Duō dúshū kěyǐ zēngjiā zhīshi","Đọc nhiều sách có thể tăng thêm kiến thức"],[476,"中","zhōng","Giữa, trong, Trung","他站在人群中","Tā zhàn zài rénqún zhōng","Anh ấy đứng giữa đám đông"],[477,"中国","Zhōngguó","Trung Quốc","我想去中国旅游","Wǒ xiǎng qù Zhōngguó lǚyóu","Tôi muốn đi du lịch Trung Quốc"],[478,"中间","zhōngjiān","Ở giữa, chính giữa","我坐在中间","Wǒ zuò zài zhōngjiān","Tôi ngồi ở chính giữa"],[479,"中文","Zhōngwén","Tiếng Trung","我正在自学中文","Wǒ zhèngzài zìxué Zhōngwén","Tôi đang tự học tiếng Trung"],[480,"中午","zhōngwǔ","Buổi trưa","中午你在食堂吃饭吗","Zhōngwǔ nǐ zài shítáng chīfàn ma","Buổi trưa bạn có ăn cơm ở căng tin không"],[481,"中学","zhōngxué","Trường trung học","这是我以前的中学","Zhè shì wǒ yǐqián de zhōngxué","Đây là trường trung học cũ của tôi"],[482,"中学生","zhōngxuéshēng","Học sinh trung học","他现在是中学生了","Tā xiànzài shì zhōngxuéshēng le","Cậu ấy bây giờ là học sinh trung học rồi"],[483,"重","zhòng","Nặng","这个箱子非常重","Zhège xiāngzi fēicháng zhòng","Cái vali này rất nặng"],[484,"重要","zhòngyào","Quan trọng","健康比什么都重要","Jiànkāng bǐ shénme dōu zhòngyào","Sức khỏe quan trọng hơn bất cứ thứ gì"],[485,"住","zhù","Sống, ở, cư trú","你住在哪儿","Nǐ zhù zài nǎr","Bạn sống ở đâu"],[486,"准备","zhǔnbèi","Chuẩn bị","我正在准备考试","Wǒ zhèngzài zhǔnbèi kǎoshì","Tôi đang chuẩn bị cho kỳ thi"],[487,"桌子","zhuōzi","Cái bàn","桌子上放着一台电脑","Zhuōzi shàng fàngzhe yì tái diànnǎo","Trên bàn đặt một chiếc máy tính"],[488,"字","zì","Chữ, chữ viết","你写的字很好看","Nǐ xiě de zì hěn hǎokàn","Chữ bạn viết rất đẹp"],[489,"子","zi","Hậu tố danh từ","桌子上有一个杯子","Zhuōzi shàng yǒu yí gè bēizi","Trên bàn có một cái cốc"],[490,"走","zǒu","Đi, đi bộ, rời đi","时间不早了我们走吧","Shíjiān bù zǎo le wǒmen zǒu ba","Không còn sớm nữa chúng ta đi thôi"],[491,"走路","zǒulù","Đi bộ","我每天走路去上课","Wǒ měitiān zǒulù qù shàngkè","Mỗi ngày tôi đi bộ đi học"],[492,"最","zuì","Nhất","我最喜欢打羽毛球","Wǒ zuì xǐhuan dǎ yǔmáoqiú","Tôi thích đánh cầu lông nhất"],[493,"最好","zuìhǎo","Tốt nhất, tốt nhất là","外面冷最好多穿点","Wàimiàn lěng zuìhǎo duō chuān diǎn","Ngoài trời lạnh tốt nhất là mặc thêm áo"],[494,"最后","zuìhòu","Cuối cùng","这是最后一个问题","Zhè shì zuìhòu yí gè wèntí","Đây là câu hỏi cuối cùng"],[495,"昨天","zuótiān","Hôm qua","昨天我去看了电影","Zuótiān wǒ qù kàn le diànyǐng","Hôm qua tôi đã đi xem phim"],[496,"左","zuǒ","Trái, bên trái","前面往左拐","Qiánmiàn wǎng zuǒ guǎi","Phía trước rẽ trái"],[497,"左边","zuǒbiān","Bên trái","图书馆在左边","Túshūguǎn zài zuǒbiān","Thư viện ở bên trái"],[498,"坐","zuò","Ngồi, đi (phương tiện)","请坐这里","Qǐng zuò zhèlǐ","Mời ngồi ở đây"],[499,"坐下","zuòxià","Ngồi xuống","大家请坐下","Dàjiā qǐng zuòxià","Mọi người hãy ngồi xuống"],[500,"做","zuò","Làm, nấu","我喜欢自己做饭","Wǒ xǐhuan zìjǐ zuòfàn","Tôi thích tự nấu cơm"]]}];
 
     // -------------------------------------------------------------------------
@@ -550,9 +604,9 @@
     tabDictationBtn.addEventListener("click", () => switchMode("dictation"));
 
     // -------------------------------------------------------------------------
-    // AZOTA LOGIC
+    // BUILT-IN LESSON QUIZ ENGINE (NO AZOTA / NO VIP NEEDED)
     // -------------------------------------------------------------------------
-    const STORAGE_KEY = "azota_chinese_custom_lessons_v1";
+    const STORAGE_KEY = "center_chinese_custom_lessons_v2";
 
     function loadCustomLessons() {
       try {
@@ -575,6 +629,13 @@
     let selectedLevel = "Tất cả";
     let searchQuery = "";
 
+    let quizType = "all";       // all | han_vi | vi_han | han_py
+    let quizViewMode = "single"; // single | list
+    let quizQuestions = [];
+    let quizAnswers = {};        // qIndex -> chosenIndex
+    let quizCurrentIdx = 0;
+    let quizSubmitted = false;
+
     const sidebar = document.getElementById("sidebar");
     const sidebarBackdrop = document.getElementById("sidebarBackdrop");
     const closeSidebarBtn = document.getElementById("closeSidebarBtn");
@@ -585,9 +646,19 @@
     const activeCountBadge = document.getElementById("activeCountBadge");
     const activeTitle = document.getElementById("activeTitle");
     const activeDesc = document.getElementById("activeDesc");
+    const copyLessonCodeBtn = document.getElementById("copyLessonCodeBtn");
     const openExternalLink = document.getElementById("openExternalLink");
     const reloadFrameBtn = document.getElementById("reloadFrameBtn");
-    const azotaFrame = document.getElementById("azotaFrame");
+
+    const quizTypePills = document.getElementById("quizTypePills");
+    const quizViewSingleBtn = document.getElementById("quizViewSingleBtn");
+    const quizViewListBtn = document.getElementById("quizViewListBtn");
+    const quizScoreBanner = document.getElementById("quizScoreBanner");
+    const quizScoreSummary = document.getElementById("quizScoreSummary");
+    const quizRetryWrongBtn = document.getElementById("quizRetryWrongBtn");
+    const quizResetBtn = document.getElementById("quizResetBtn");
+    const quizSingleArea = document.getElementById("quizSingleArea");
+    const quizListArea = document.getElementById("quizListArea");
 
     const addModal = document.getElementById("addModal");
     const closeModalBtn = document.getElementById("closeModalBtn");
@@ -603,6 +674,260 @@
     function closeSidebar() {
       sidebar.classList.add("-translate-x-full");
       sidebarBackdrop.classList.add("hidden");
+    }
+
+    function shuffleArr(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function makePinyinDistractors(pinyin) {
+      const toneMap = {
+        "ā": ["á", "ǎ", "à"], "á": ["ā", "ǎ", "à"], "ǎ": ["ā", "á", "à"], "à": ["ā", "á", "ǎ"],
+        "ē": ["é", "ě", "è"], "é": ["ē", "ě", "è"], "ě": ["ē", "é", "è"], "è": ["ē", "é", "ě"],
+        "ī": ["í", "ǐ", "ì"], "í": ["ī", "ǐ", "ì"], "ǐ": ["ī", "í", "ì"], "ì": ["ī", "í", "ǐ"],
+        "ō": ["ó", "ǒ", "ò"], "ó": ["ō", "ǒ", "ò"], "ǒ": ["ō", "ó", "ò"], "ò": ["ō", "ó", "ǒ"],
+        "ū": ["ú", "ǔ", "ù"], "ú": ["ū", "ǔ", "ù"], "ǔ": ["ū", "ú", "ù"], "ù": ["ū", "ú", "ǔ"],
+        "ǖ": ["ǘ", "ǚ", "ǜ"], "ǘ": ["ǖ", "ǚ", "ǜ"], "ǚ": ["ǖ", "ǘ", "ǜ"], "ǜ": ["ǖ", "ǘ", "ǚ"]
+      };
+      const variants = new Set();
+      for (let i = 0; i < pinyin.length; i++) {
+        const ch = pinyin[i];
+        if (toneMap[ch]) {
+          for (const alt of toneMap[ch]) {
+            variants.add(pinyin.slice(0, i) + alt + pinyin.slice(i + 1));
+          }
+        }
+      }
+      const list = shuffleArr([...variants]).filter(v => v !== pinyin);
+      return list.slice(0, 3);
+    }
+
+    function buildQuestionsForLesson(lesson, typeFilter) {
+      const words = lesson.words || [];
+      if (words.length < 4) return [];
+
+      const types = typeFilter === "all" ? ["han_vi", "vi_han", "han_py"] : [typeFilter];
+      const qs = [];
+
+      for (const t of types) {
+        const order = shuffleArr(words.map((_, idx) => idx));
+        for (const wIdx of order) {
+          const [hanzi, pinyin, meaning] = words[wIdx];
+          const others = shuffleArr(words.map((_, idx) => idx).filter(i => i !== wIdx)).slice(0, 3);
+
+          let prompt = "";
+          let sub = "";
+          let options = [];
+          let correctVal = "";
+
+          if (t === "han_vi") {
+            prompt = `${hanzi}`;
+            sub = "Chọn nghĩa tiếng Việt đúng:";
+            correctVal = meaning;
+            options = shuffleArr([meaning, ...others.map(i => words[i][2])]);
+          } else if (t === "vi_han") {
+            prompt = `“${meaning}”`;
+            sub = "Chọn chữ Hán đúng:";
+            correctVal = hanzi;
+            options = shuffleArr([hanzi, ...others.map(i => words[i][0])]);
+          } else {
+            prompt = `${hanzi}`;
+            sub = "Chọn Pinyin đúng:";
+            correctVal = pinyin;
+            let dist = makePinyinDistractors(pinyin);
+            if (dist.length < 3) {
+              const extra = others.map(i => words[i][1]).filter(p => p !== pinyin && !dist.includes(p));
+              dist = [...dist, ...extra].slice(0, 3);
+            }
+            options = shuffleArr([pinyin, ...dist]);
+          }
+
+          qs.push({
+            type: t,
+            hanzi,
+            pinyin,
+            meaning,
+            prompt,
+            sub,
+            options,
+            correctIdx: options.indexOf(correctVal)
+          });
+        }
+      }
+      return qs;
+    }
+
+    function startQuiz(customQs = null) {
+      const lesson = allLessons.find(l => l.id === activeId);
+      if (!lesson) return;
+      quizQuestions = customQs || buildQuestionsForLesson(lesson, quizType);
+      quizAnswers = {};
+      quizCurrentIdx = 0;
+      quizSubmitted = false;
+      renderQuiz();
+    }
+
+    function renderQuizTypePills() {
+      const btns = quizTypePills.querySelectorAll("button[data-qtype]");
+      btns.forEach(btn => {
+        const active = btn.dataset.qtype === quizType;
+        btn.className = active
+          ? "px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0F2744] text-amber-200 transition"
+          : "px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#F2EFE8] text-slate-700 hover:bg-[#E7E3D8] transition";
+      });
+
+      quizViewSingleBtn.className = quizViewMode === "single"
+        ? "px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[#074f6e] text-white transition"
+        : "px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[#F2EFE8] text-slate-700 hover:bg-[#E7E3D8] transition";
+      quizViewListBtn.className = quizViewMode === "list"
+        ? "px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[#074f6e] text-white transition"
+        : "px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[#F2EFE8] text-slate-700 hover:bg-[#E7E3D8] transition";
+    }
+
+    function updateQuizScoreBanner() {
+      const answeredCount = Object.keys(quizAnswers).length;
+      const correctCount = quizQuestions.reduce((acc, q, i) => acc + (quizAnswers[i] === q.correctIdx ? 1 : 0), 0);
+      const wrongCount = answeredCount - correctCount;
+
+      if (answeredCount === 0 && !quizSubmitted) {
+        quizScoreBanner.classList.add("hidden");
+        return;
+      }
+
+      quizScoreBanner.classList.remove("hidden");
+      const pct = quizQuestions.length ? Math.round((correctCount / quizQuestions.length) * 100) : 0;
+      quizScoreSummary.textContent = `Đã làm: ${answeredCount}/${quizQuestions.length} · Đúng: ${correctCount} (${pct}%)`;
+      quizRetryWrongBtn.classList.toggle("hidden", wrongCount === 0);
+    }
+
+    function renderQuiz() {
+      renderQuizTypePills();
+      updateQuizScoreBanner();
+
+      if (quizQuestions.length === 0) {
+        quizSingleArea.classList.remove("hidden");
+        quizListArea.classList.add("hidden");
+        quizSingleArea.innerHTML = `<p class="text-sm text-slate-500 text-center py-10">Bài học cần tối thiểu 4 từ vựng để tạo trắc nghiệm.</p>`;
+        return;
+      }
+
+      if (quizViewMode === "single") {
+        quizSingleArea.classList.remove("hidden");
+        quizListArea.classList.add("hidden");
+        const q = quizQuestions[quizCurrentIdx];
+        const chosen = quizAnswers[quizCurrentIdx];
+        const isAnswered = chosen !== undefined;
+        const labels = ["A", "B", "C", "D"];
+
+        const typeLabel = q.type === "han_vi" ? "Hán → Việt" : q.type === "vi_han" ? "Việt → Hán" : "Hán → Pinyin";
+
+        quizSingleArea.innerHTML = `
+          <div class="flex items-center justify-between text-xs text-slate-500">
+            <span class="font-semibold text-[#0F2744]">Câu ${quizCurrentIdx + 1} / ${quizQuestions.length}</span>
+            <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-medium">${typeLabel}</span>
+          </div>
+
+          <div class="text-center py-4 space-y-2">
+            <p class="text-xs sm:text-sm text-slate-500">${q.sub}</p>
+            <div class="flex items-center justify-center gap-2">
+              <span class="text-3xl sm:text-4xl font-bold text-[#0F2744]">${q.prompt}</span>
+              ${q.type !== "vi_han" ? `<button type="button" data-qspeak="${q.hanzi.replace(/"/g, "&quot;")}" class="p-2 rounded-full bg-cyan-50 hover:bg-cyan-100 text-[#074f6e] transition" title="Nghe phát âm">🔊</button>` : ""}
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-2xl w-full mx-auto">
+            ${q.options.map((opt, oIdx) => {
+              let cls = "border-slate-200 bg-white hover:border-[#074f6e] hover:bg-[#F4F7FB] text-slate-800";
+              if (isAnswered) {
+                if (oIdx === q.correctIdx) {
+                  cls = "border-emerald-500 bg-emerald-50 text-emerald-900 font-semibold";
+                } else if (oIdx === chosen) {
+                  cls = "border-rose-400 bg-rose-50 text-rose-800";
+                } else {
+                  cls = "border-slate-200 bg-slate-50 text-slate-400";
+                }
+              }
+              return `
+                <button type="button" data-qopt="${oIdx}" ${isAnswered ? "disabled" : ""}
+                  class="text-left p-3.5 rounded-xl border-2 transition flex items-center gap-3 ${cls}">
+                  <span class="w-7 h-7 rounded-lg bg-slate-100 text-slate-700 font-bold text-xs flex items-center justify-center shrink-0">${labels[oIdx]}</span>
+                  <span class="text-sm sm:text-base">${opt}</span>
+                </button>
+              `;
+            }).join("")}
+          </div>
+
+          ${isAnswered ? `
+            <div class="max-w-2xl w-full mx-auto rounded-xl p-3.5 text-center text-sm ${
+              chosen === q.correctIdx ? "bg-emerald-50 text-emerald-900 border border-emerald-200" : "bg-rose-50 text-rose-900 border border-rose-200"
+            }">
+              <span class="font-bold">${chosen === q.correctIdx ? "✅ Chính xác!" : "❌ Chưa đúng!"}</span>
+              <span class="ml-1">${q.hanzi} (${q.pinyin}) — ${q.meaning}</span>
+              <button type="button" data-qspeak="${q.hanzi.replace(/"/g, "&quot;")}" class="ml-2 px-2 py-0.5 rounded bg-white/80 text-xs font-medium border border-slate-200 hover:bg-white">🔊 Nghe</button>
+            </div>
+          ` : ""}
+
+          <div class="flex items-center justify-between pt-2 border-t border-slate-100 max-w-2xl w-full mx-auto">
+            <button id="qPrevBtn" type="button" ${quizCurrentIdx === 0 ? "disabled" : ""}
+              class="px-4 py-2 rounded-lg border border-slate-200 text-xs sm:text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-40">
+              ← Câu trước
+            </button>
+            <button id="qNextBtn" type="button" ${quizCurrentIdx + 1 >= quizQuestions.length ? "disabled" : ""}
+              class="px-4 py-2 rounded-lg bg-[#0F2744] text-white text-xs sm:text-sm font-semibold hover:bg-[#15355B] disabled:opacity-40">
+              Câu tiếp theo →
+            </button>
+          </div>
+        `;
+      } else {
+        quizSingleArea.classList.add("hidden");
+        quizListArea.classList.remove("hidden");
+        quizListArea.classList.add("flex");
+        const labels = ["A", "B", "C", "D"];
+
+        quizListArea.innerHTML = quizQuestions.map((q, qIdx) => {
+          const chosen = quizAnswers[qIdx];
+          return `
+            <div class="p-4 rounded-xl border border-slate-200 bg-[#FAF9F5]/60 space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <div class="font-semibold text-sm sm:text-base text-[#0F2744]">
+                  Câu ${qIdx + 1}. ${q.prompt} <span class="text-xs font-normal text-slate-500">(${q.sub})</span>
+                </div>
+                <button type="button" data-qspeak="${q.hanzi.replace(/"/g, "&quot;")}" class="p-1.5 rounded-lg hover:bg-cyan-50 text-sm" title="Nghe">🔊</button>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                ${q.options.map((opt, oIdx) => {
+                  let cls = "border-slate-200 bg-white hover:bg-slate-50 text-slate-800";
+                  if (quizSubmitted) {
+                    if (oIdx === q.correctIdx) cls = "border-emerald-500 bg-emerald-50 text-emerald-900 font-semibold";
+                    else if (oIdx === chosen) cls = "border-rose-400 bg-rose-50 text-rose-800";
+                  } else if (oIdx === chosen) {
+                    cls = "border-[#074f6e] bg-[#F4F7FB] text-[#0F2744] font-semibold";
+                  }
+                  return `
+                    <button type="button" data-list-q="${qIdx}" data-list-o="${oIdx}" ${quizSubmitted ? "disabled" : ""}
+                      class="text-left px-3 py-2 rounded-lg border text-sm transition flex items-center gap-2 ${cls}">
+                      <span class="font-bold text-xs text-slate-500">${labels[oIdx]}.</span>
+                      <span>${opt}</span>
+                    </button>
+                  `;
+                }).join("")}
+              </div>
+            </div>
+          `;
+        }).join("") + (!quizSubmitted ? `
+          <div class="sticky bottom-3 flex justify-center pt-2">
+            <button id="qSubmitListBtn" type="button"
+              class="px-6 py-3 rounded-xl bg-[#A61B1B] text-white text-sm font-semibold shadow-lg hover:bg-[#8C1616] transition">
+              Nộp bài &amp; Chấm điểm
+            </button>
+          </div>
+        ` : "");
+      }
     }
 
     function renderFilters() {
@@ -633,6 +958,7 @@
 
       lessonList.innerHTML = filtered.map(l => {
         const isActive = l.id === activeId;
+        const wCount = (l.words || []).length;
         return `
           <button type="button" data-id="${l.id}"
             class="w-full text-left p-3 rounded-xl border transition ${
@@ -644,7 +970,7 @@
               <span class="text-[11px] font-semibold px-2 py-0.5 rounded ${
                 isActive ? "bg-[#0F2744] text-amber-200" : "bg-[#F2EFE8] text-slate-700"
               }">${l.level}</span>
-              <span class="text-[11px] text-slate-500">${l.count} câu</span>
+              <span class="text-[11px] text-slate-500">${wCount} từ · ${wCount * 3} câu</span>
             </div>
             <div class="font-semibold text-sm ${isActive ? "text-[#0F2744]" : "text-slate-900"}">${l.title}</div>
             ${l.desc ? `<div class="text-xs text-slate-500 mt-0.5 line-clamp-2">${l.desc}</div>` : ""}
@@ -657,14 +983,14 @@
       const lesson = allLessons.find(l => l.id === id);
       if (!lesson) return;
       activeId = id;
+      const wCount = (lesson.words || []).length;
       activeLevelBadge.textContent = lesson.level;
-      activeCountBadge.textContent = `${lesson.count} câu trắc nghiệm`;
+      activeCountBadge.textContent = `${wCount} từ · ${wCount * 3} câu trắc nghiệm`;
       activeTitle.textContent = lesson.title;
-      activeDesc.textContent = lesson.desc || "";
-      openExternalLink.href = lesson.azotaUrl;
-      azotaFrame.src = lesson.azotaUrl;
-      azotaFrame.title = lesson.title;
+      activeDesc.textContent = lesson.desc || "Tự động sinh trắc nghiệm 4 đáp án";
+      copyLessonCodeBtn.classList.toggle("hidden", !id.startsWith("custom-"));
       renderLessons();
+      startQuiz();
       closeSidebar();
     }
 
@@ -691,10 +1017,93 @@
       selectLesson(btn.dataset.id);
     });
 
-    reloadFrameBtn.addEventListener("click", () => {
-      const current = azotaFrame.src;
-      azotaFrame.src = "";
-      setTimeout(() => { azotaFrame.src = current; }, 50);
+    reloadFrameBtn.addEventListener("click", () => startQuiz());
+    quizResetBtn.addEventListener("click", () => startQuiz());
+
+    openExternalLink.addEventListener("click", (e) => {
+      e.preventDefault();
+      const wrongQs = quizQuestions.filter((q, idx) => quizAnswers[idx] !== undefined && quizAnswers[idx] !== q.correctIdx);
+      if (wrongQs.length > 0) startQuiz(wrongQs);
+    });
+
+    quizRetryWrongBtn.addEventListener("click", () => {
+      const wrongQs = quizQuestions.filter((q, idx) => quizAnswers[idx] !== undefined && quizAnswers[idx] !== q.correctIdx);
+      if (wrongQs.length > 0) startQuiz(wrongQs);
+    });
+
+    quizTypePills.addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-qtype]");
+      if (!btn) return;
+      quizType = btn.dataset.qtype;
+      startQuiz();
+    });
+
+    quizViewSingleBtn.addEventListener("click", () => {
+      quizViewMode = "single";
+      renderQuiz();
+    });
+
+    quizViewListBtn.addEventListener("click", () => {
+      quizViewMode = "list";
+      renderQuiz();
+    });
+
+    quizSingleArea.addEventListener("click", (e) => {
+      const spk = e.target.closest("button[data-qspeak]");
+      if (spk) {
+        speakChinese(spk.dataset.qspeak, 0.9);
+        return;
+      }
+      const optBtn = e.target.closest("button[data-qopt]");
+      if (optBtn) {
+        quizAnswers[quizCurrentIdx] = Number(optBtn.dataset.qopt);
+        renderQuiz();
+        return;
+      }
+      if (e.target.closest("#qPrevBtn") && quizCurrentIdx > 0) {
+        quizCurrentIdx--;
+        renderQuiz();
+      } else if (e.target.closest("#qNextBtn") && quizCurrentIdx + 1 < quizQuestions.length) {
+        quizCurrentIdx++;
+        renderQuiz();
+      }
+    });
+
+    quizListArea.addEventListener("click", (e) => {
+      const spk = e.target.closest("button[data-qspeak]");
+      if (spk) {
+        speakChinese(spk.dataset.qspeak, 0.9);
+        return;
+      }
+      const optBtn = e.target.closest("button[data-list-q]");
+      if (optBtn) {
+        quizAnswers[Number(optBtn.dataset.listQ)] = Number(optBtn.dataset.listO);
+        renderQuiz();
+        return;
+      }
+      if (e.target.closest("#qSubmitListBtn")) {
+        quizSubmitted = true;
+        renderQuiz();
+      }
+    });
+
+    copyLessonCodeBtn.addEventListener("click", () => {
+      const lesson = allLessons.find(l => l.id === activeId);
+      if (!lesson) return;
+      const snippet = JSON.stringify(lesson, null, 2);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(snippet).catch(() => {});
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = snippet;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
+      const orig = copyLessonCodeBtn.textContent;
+      copyLessonCodeBtn.textContent = "✅ Đã copy mã bài học!";
+      setTimeout(() => { copyLessonCodeBtn.textContent = orig; }, 2000);
     });
 
     function openModal() {
@@ -715,13 +1124,22 @@
     addLessonForm.addEventListener("submit", (e) => {
       e.preventDefault();
       const title = document.getElementById("newTitle").value.trim();
-      const level = document.getElementById("newLevel").value.trim() || "HSK 1";
-      const count = parseInt(document.getElementById("newCount").value, 10) || 60;
-      const azotaUrl = document.getElementById("newUrl").value.trim();
+      const level = document.getElementById("newLevel").value.trim() || "Trung tâm";
       const desc = document.getElementById("newDesc").value.trim();
+      const rawLines = document.getElementById("newWordsInput").value.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
 
-      if (!azotaUrl.startsWith("https://")) {
-        formError.textContent = "Link Azota phải bắt đầu bằng https://";
+      const parsedWords = [];
+      for (const line of rawLines) {
+        const parts = line.split(/[|;	]/).map(p => p.trim()).filter(Boolean);
+        if (parts.length >= 3) {
+          parsedWords.push([parts[0], parts[1], parts[2]]);
+        } else if (parts.length === 2) {
+          parsedWords.push([parts[0], "", parts[1]]);
+        }
+      }
+
+      if (parsedWords.length < 4) {
+        formError.textContent = "Vui lòng nhập ít nhất 4 từ theo dạng: Chữ Hán | Pinyin | Nghĩa Việt";
         formError.classList.remove("hidden");
         return;
       }
@@ -730,9 +1148,8 @@
         id: "custom-" + Date.now(),
         level,
         title,
-        desc,
-        count,
-        azotaUrl
+        desc: desc || `${parsedWords.length} từ vựng tự thêm`,
+        words: parsedWords
       };
 
       customLessons.push(newLesson);
@@ -741,8 +1158,7 @@
       renderFilters();
       selectLesson(newLesson.id);
       addLessonForm.reset();
-      document.getElementById("newLevel").value = "HSK 1";
-      document.getElementById("newCount").value = "60";
+      document.getElementById("newLevel").value = "Trung tâm";
       closeModal();
     });
 
@@ -1294,6 +1710,7 @@
     // Init
     renderFilters();
     renderLessons();
+    selectLesson(activeId);
     renderTypingTable();
     renderDictCard();
   </script>
