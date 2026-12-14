@@ -119,6 +119,11 @@
           <span>🎧</span>
           <span>Nghe &amp; Gõ chính tả</span>
         </button>
+        <button id="tabWritingBtn" type="button"
+          class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition text-cyan-100 hover:bg-white/15 shrink-0">
+          <span>✍️</span>
+          <span>Luyện viết câu</span>
+        </button>
       </div>
     </div>
   </header>
@@ -442,6 +447,91 @@
     </div>
   </div>
 
+  <!-- VIEW 4: SENTENCE WRITING PRACTICE -->
+  <div id="writingView" class="hidden max-w-4xl w-full mx-auto flex-1 flex-col p-4 sm:p-6 gap-4">
+    <div class="bg-white rounded-xl border border-[#E5E2D9] p-4 sm:p-5 shadow-sm space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="font-academic text-base sm:text-lg font-bold text-[#0F2744]">
+            ✍️ Luyện Viết Câu Tiếng Trung Theo Lộ Trình
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
+            Đọc câu tiếng Việt áp dụng từ vựng đã học và gõ lại bằng chữ Hán giản thể. Nhấn <kbd class="px-1.5 py-0.5 text-[11px] bg-slate-100 border border-slate-300 rounded">Enter</kbd> để kiểm tra hoặc chuyển câu tiếp theo.
+          </p>
+        </div>
+        <div class="text-right">
+          <div class="text-xs text-slate-500">Tiến độ bài viết</div>
+          <div id="writingScoreText" class="text-base font-bold text-emerald-700">Đúng: 0 / 0</div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="writingLessonSelect"
+            class="px-3 py-1.5 text-xs sm:text-sm bg-[#F7F6F2] border border-[#E2DFD5] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#074f6e]"></select>
+          <button id="writingShuffleBtn" type="button"
+            class="px-3 py-1.5 rounded-lg border border-[#DCD8CC] bg-[#FAF9F5] text-xs sm:text-sm font-medium text-[#0F2744] hover:bg-[#EFECE4] transition">
+            🔀 Xáo trộn câu
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="writingToggleHintBtn" type="button"
+            class="px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-medium text-slate-700 hover:bg-slate-50 transition">
+            💡 Hiện gợi ý từ vựng
+          </button>
+          <button id="writingToggleModeBtn" type="button"
+            class="px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-medium text-slate-700 hover:bg-slate-50 transition">
+            📋 Xem toàn bộ danh sách
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Single Sentence Card -->
+    <div id="writingSingleCard" class="bg-white rounded-2xl border border-[#E5E2D9] p-5 sm:p-7 shadow-sm space-y-5">
+      <div class="flex items-center justify-between text-xs sm:text-sm text-slate-500">
+        <span id="writingIndexLabel" class="font-semibold text-[#0F2744]">Câu 1 / 20</span>
+        <span id="writingWordCountLabel" class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-xs">Câu ứng dụng</span>
+      </div>
+
+      <div class="text-center space-y-2 py-2">
+        <p class="text-xs text-slate-500 uppercase tracking-wide font-semibold">Dịch sang tiếng Trung (Giản thể)</p>
+        <h3 id="writingViPrompt" class="font-academic text-xl sm:text-2xl font-bold text-[#0F2744]"></h3>
+        <p id="writingHintText" class="hidden text-xs sm:text-sm text-[#074f6e] bg-cyan-50/70 border border-cyan-200/70 inline-block px-3 py-1.5 rounded-lg mt-1"></p>
+      </div>
+
+      <div class="max-w-xl mx-auto space-y-3">
+        <input id="writingInput" type="text" placeholder="Gõ câu tiếng Trung vào đây (không cần dấu chấm)..."
+          class="w-full px-4 py-3 text-center text-base sm:text-lg font-medium border-2 border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#074f6e] focus:border-[#074f6e]" />
+
+        <div class="flex flex-wrap items-center justify-center gap-2.5">
+          <button id="writingCheckBtn" type="button"
+            class="px-5 py-2.5 rounded-xl bg-[#0F2744] text-white text-sm font-semibold hover:bg-[#15355B] transition">
+            Kiểm tra (Enter)
+          </button>
+          <button id="writingSpeakBtn" type="button"
+            class="px-3.5 py-2.5 rounded-xl border border-cyan-200 bg-cyan-50 text-[#074f6e] text-sm font-medium hover:bg-cyan-100 transition">
+            🔊 Nghe câu mẫu
+          </button>
+          <button id="writingPrevBtn" type="button"
+            class="px-4 py-2.5 rounded-xl border border-slate-200 text-sm font-medium text-slate-700 hover:bg-slate-50 transition">
+            ← Trước
+          </button>
+          <button id="writingNextBtn" type="button"
+            class="px-4 py-2.5 rounded-xl bg-amber-400 text-[#032541] text-sm font-semibold hover:bg-amber-300 transition">
+            Tiếp theo →
+          </button>
+        </div>
+      </div>
+
+      <div id="writingFeedback" class="hidden max-w-xl mx-auto rounded-xl p-4 border text-center space-y-1"></div>
+    </div>
+
+    <!-- All Sentences List View -->
+    <div id="writingListArea" class="hidden flex-col gap-3"></div>
+  </div>
+
   <!-- Add Lesson Modal (for Custom Vocabulary Lessons) -->
   <div id="addModal" class="fixed inset-0 z-50 bg-slate-900/50 hidden items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-lg w-full p-5 shadow-xl border border-[#E5E2D9] space-y-4">
@@ -530,38 +620,102 @@
         id: "bai-3-1",
         level: "Trung tâm",
         title: "Bài 3.1 — Từ vựng trên lớp",
-        desc: "30 từ vựng cơ bản · Tự động đảo 3 dạng câu hỏi",
+        desc: "30 từ vựng cơ bản · Có gợi ý chiết tự & biểu tượng minh họa",
         words: [
-          ["学习", "xuéxí", "học"],
-          ["英语", "Yīngyǔ", "tiếng Anh"],
-          ["阿拉伯语", "Ālābóyǔ", "tiếng Ả Rập"],
-          ["德语", "Déyǔ", "tiếng Đức"],
-          ["俄语", "Éyǔ", "tiếng Nga"],
-          ["法语", "Fǎyǔ", "tiếng Pháp"],
-          ["韩国语", "Hánguóyǔ", "tiếng Hàn Quốc"],
-          ["日语", "Rìyǔ", "tiếng Nhật"],
-          ["西班牙语", "Xībānyáyǔ", "tiếng Tây Ban Nha"],
-          ["对", "duì", "đúng"],
-          ["明天", "míngtiān", "ngày mai"],
-          ["今天", "jīntiān", "hôm nay"],
-          ["昨天", "zuótiān", "hôm qua"],
-          ["今年", "jīnnián", "năm nay"],
-          ["明年", "míngnián", "năm sau"],
-          ["去年", "qùnián", "năm trước"],
-          ["见", "jiàn", "gặp"],
-          ["去", "qù", "đi"],
-          ["邮局", "yóujú", "bưu điện"],
-          ["寄信", "jì xìn", "gửi thư"],
-          ["银行", "yínháng", "ngân hàng"],
-          ["取钱", "qǔ qián", "rút tiền"],
-          ["北京", "Běijīng", "Bắc Kinh"],
-          ["太原", "Tàiyuán", "Thái Nguyên"],
-          ["河内", "Hénèi", "Hà Nội"],
-          ["越南", "Yuènán", "Việt Nam"],
-          ["用", "yòng", "dùng"],
-          ["想", "xiǎng", "muốn"],
-          ["做", "zuò", "làm"],
-          ["国家", "guójiā", "quốc gia"]
+          ["学习", "xuéxí", "học", "📚 学 (trẻ nhỏ dưới mái nhà học) + 习 (chim non tập vỗ cánh) → học tập."],
+          ["英语", "Yīngyǔ", "tiếng Anh", "🇬🇧 英 (nước Anh) + 语 (ngôn ngữ, có bộ Ngôn 讠) → tiếng Anh."],
+          ["阿拉伯语", "Ālābóyǔ", "tiếng Ả Rập", "🕌 Phiên âm 阿拉伯 (Ả Rập) + 语 (ngôn ngữ)."],
+          ["德语", "Déyǔ", "tiếng Đức", "🇩🇪 德 (đức độ, nước Đức) + 语 (ngôn ngữ)."],
+          ["俄语", "Éyǔ", "tiếng Nga", "🇷🇺 俄 (nước Nga: bộ Nhân 亻 + 我) + 语 (ngôn ngữ)."],
+          ["法语", "Fǎyǔ", "tiếng Pháp", "🇫🇷 法 (nước Pháp: bộ Thủy 氵 + 去) + 语 (ngôn ngữ)."],
+          ["韩国语", "Hánguóyǔ", "tiếng Hàn Quốc", "🇰🇷 韩国 (Hàn Quốc) + 语 (ngôn ngữ)."],
+          ["日语", "Rìyǔ", "tiếng Nhật", "🇯🇵 日 (mặt trời, Nhật Bản) + 语 (ngôn ngữ)."],
+          ["西班牙语", "Xībānyáyǔ", "tiếng Tây Ban Nha", "🇪🇸 Phiên âm 西班牙 (Tây Ban Nha) + 语 (ngôn ngữ)."],
+          ["对", "duì", "đúng", "✅ Bộ Hựu (又 bàn tay) + Thốn (寸) → nắm chắc, đúng đắn."],
+          ["明天", "míngtiān", "ngày mai", "🌅 明 = 日 (mặt trời) + 月 (mặt trăng) → sáng sủa, ngày mai."],
+          ["今天", "jīntiān", "hôm nay", "📅 今 (hiện tại) + 天 (ngày) → hôm nay."],
+          ["昨天", "zuótiān", "hôm qua", "⏪ 昨 có bộ Nhật (日 ngày) + 乍 (vừa mới qua) → hôm qua."],
+          ["今年", "jīnnián", "năm nay", "🗓️ 今 (hiện tại) + 年 (năm) → năm nay."],
+          ["明年", "míngnián", "năm sau", "⏭️ 明 (tiếp theo: 日+月) + 年 (năm) → năm sau."],
+          ["去年", "qùnián", "năm trước", "🕰️ 去 (đã qua đi) + 年 (năm) → năm trước."],
+          ["见", "jiàn", "gặp", "👀 Hình con mắt (目) trên đôi chân (儿) → nhìn thấy, gặp."],
+          ["去", "qù", "đi", "🚶 Đất (土) + bước rời khỏi (厶) → đi đến nơi khác."],
+          ["邮局", "yóujú", "bưu điện", "📮 邮 (bộ Ấp 阝 vùng đất gửi thư) + 局 (cục, cơ quan)."],
+          ["寄信", "jì xìn", "gửi thư", "✉️ 寄 (gửi nhờ dưới mái nhà 宀) + 信 (người 亻 + lời 言 → bức thư)."],
+          ["银行", "yínháng", "ngân hàng", "🏦 银 (bộ Kim 钅 kim loại bạc) + 行 (hiệu buôn) → ngân hàng."],
+          ["取钱", "qǔ qián", "rút tiền", "💵 取 (tai 耳 + tay 又 cầm lấy) + 钱 (bộ Kim 钅 tiền bạc)."],
+          ["北京", "Běijīng", "Bắc Kinh", "🏯 北 (hướng Bắc) + 京 (kinh đô) → kinh đô phía Bắc."],
+          ["太原", "Tàiyuán", "Thái Nguyên", "⛰️ 太 (lớn) + 原 (đồng bằng, cao nguyên)."],
+          ["河内", "Hénèi", "Hà Nội", "🌊 河 (dòng sông, bộ Thủy 氵) + 内 (bên trong)."],
+          ["越南", "Yuènán", "Việt Nam", "🇻🇳 越 (vượt qua) + 南 (phương Nam)."],
+          ["用", "yòng", "dùng", "🛠️ Hình chiếc thùng/dụng cụ có tay cầm → sử dụng."],
+          ["想", "xiǎng", "muốn", "💭 相 (hình ảnh) + 心 (trái tim ở dưới) → suy nghĩ, mong muốn."],
+          ["做", "zuò", "làm", "🔨 Bộ Nhân (亻 người) + 故 (làm việc) → hành động, làm."],
+          ["国家", "guójiā", "quốc gia", "🏛️ 国 (viên ngọc 玉 trong biên giới 囗) + 家 (mái nhà 宀) → đất nước."]
+        ]
+      },
+      {
+        id: "bai-3-2",
+        level: "Trung tâm",
+        title: "Bài 3.2 明天见",
+        desc: "23 từ vựng · Địa điểm, sinh hoạt & nhà xưởng (có gợi ý nhớ chữ)",
+        words: [
+          ["超市", "chāoshì", "siêu thị", "🛒 超 (siêu, vượt trội) + 市 (chợ, phố) → siêu thị."],
+          ["公司", "gōngsī", "công ty", "🏢 公 (công cộng) + 司 (quản lý, điều hành) → công ty."],
+          ["公园", "gōngyuán", "công viên", "🌳 公 (chung) + 园 (khu vườn có tường bao 囗) → công viên."],
+          ["医院", "yīyuàn", "bệnh viện", "🏥 医 (y học) + 院 (khu nhà) → bệnh viện."],
+          ["现在", "xiànzài", "bây giờ", "⏰ 现 (hiện ra: bộ Ngọc 王 + 见) + 在 (đang ở) → hiện tại."],
+          ["每天", "měitiān", "mỗi ngày", "📆 每 (mỗi, từng) + 天 (ngày) → hằng ngày."],
+          ["上班", "shàngbān", "đi làm", "💼 上 (lên, vào) + 班 (ca làm) → vào ca, đi làm."],
+          ["问", "wèn", "hỏi", "❓ Cái miệng (口) đặt trong cánh cửa (门) → ghé cửa hỏi thăm."],
+          ["下班", "xiàbān", "tan ca", "🏠 下 (xuống, rời) + 班 (ca làm) → hết giờ làm."],
+          ["买", "mǎi", "mua", "🛍️ Lưới chụp (乛) lấy đồ (头) → mua về (khác 卖 'bán' có 十 trên đầu)."],
+          ["东西", "dōngxi", "đồ vật", "📦 东 (Đông) + 西 (Tây) → ghép 2 hướng thành 'đồ đạc, đồ vật'."],
+          ["看病", "kànbìng", "khám bệnh", "🩺 看 (tay 手 che mắt 目 nhìn) + 病 (bộ Nạch 疒 bệnh tật)."],
+          ["旅游", "lǚyóu", "du lịch", "✈️ 旅 (lữ hành) + 游 (bộ Thủy 氵 dạo chơi) → đi du lịch."],
+          ["玩", "wán", "chơi", "🎮 Bộ Ngọc (王) + 元 (viên ngọc tròn) → cầm ngọc chơi đùa."],
+          ["经理", "jīnglǐ", "giám đốc", "👔 经 (dẫn dắt) + 理 (quản lý, sắp xếp) → giám đốc."],
+          ["回答", "huídá", "trả lời", "💬 回 (quay lại) + 答 (đáp lại) → trả lời."],
+          ["零件", "língjiàn", "linh kiện", "⚙️ 零 (lẻ tẻ, chi tiết nhỏ) + 件 (từng món đồ) → linh kiện."],
+          ["组装", "zǔzhuāng", "lắp ráp", "🔧 组 (bộ Mịch 纟 kết nối) + 装 (gắn vào) → lắp ráp."],
+          ["车间", "chējiān", "xưởng sản xuất", "🏭 车 (xe, máy móc) + 间 (gian phòng) → xưởng sản xuất."],
+          ["仓库", "cāngkù", "kho", "📦 仓 (mái nhà 人 chứa đồ) + 库 (mái che 广 chứa xe 车) → kho hàng."],
+          ["领料", "lǐngliào", "lĩnh liệu", "📋 领 (nhận lấy) + 料 (gạo 米 + đấu 斗 → nguyên vật liệu)."],
+          ["发料", "fāliào", "phát liệu", "📤 发 (phát ra) + 料 (nguyên vật liệu) → xuất/phát vật liệu."],
+          ["然后", "ránhòu", "sau đó", "➡️ 然 (như vậy) + 后 (phía sau) → tiếp theo, sau đó."]
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // DỮ LIỆU LUYỆN VIẾT CÂU THEO LỘ TRÌNH (MỖI CÂU < 20 TỪ)
+    // Mỗi câu: [Câu tiếng Việt, Đáp án tiếng Trung, Pinyin, Gợi ý từ khóa]
+    // =========================================================================
+    const WRITING_LESSONS = [
+      {
+        id: "write-3-1-3-2",
+        title: "Bài 3.1 & 3.2 — Tổng hợp câu ứng dụng (20 câu)",
+        sentences: [
+          ["Hôm nay tôi đi siêu thị mua đồ.", "今天我去超市买东西", "Jīntiān wǒ qù chāoshì mǎi dōngxi", "今天 · 去 · 超市 · 买 · 东西"],
+          ["Bây giờ tôi đi làm.", "现在我去上班", "Xiànzài wǒ qù shàngbān", "现在 · 去 · 上班"],
+          ["Ngày mai tôi đi ngân hàng rút tiền.", "明天我去银行取钱", "Míngtiān wǒ qù yínháng qǔ qián", "明天 · 银行 · 取钱"],
+          ["Hôm qua tôi đi bưu điện gửi thư.", "昨天我去邮局寄信", "Zuótiān wǒ qù yóujú jì xìn", "昨天 · 邮局 · 寄信"],
+          ["Mỗi ngày tôi đều học tiếng Trung.", "每天我都学习汉语", "Měitiān wǒ dōu xuéxí Hànyǔ", "每天 · 都 · 学习 · 汉语"],
+          ["Giám đốc đang ở xưởng sản xuất.", "经理在车间", "Jīnglǐ zài chējiān", "经理 · 在 · 车间"],
+          ["Tôi đi kho lĩnh liệu, sau đó lắp ráp linh kiện.", "我去仓库领料然后组装零件", "Wǒ qù cāngkù lǐngliào ránhòu zǔzhuāng língjiàn", "仓库 · 领料 · 然后 · 组装 · 零件"],
+          ["Hôm nay công ty phát liệu.", "今天公司发料", "Jīntiān gōngsī fāliào", "今天 · 公司 · 发料"],
+          ["Tan ca tôi đi siêu thị mua đồ vật.", "下班我去超市买东西", "Xiàbān wǒ qù chāoshì mǎi dōngxi", "下班 · 超市 · 买 · 东西"],
+          ["Ngày mai bạn có đi làm không?", "明天你去上班吗", "Míngtiān nǐ qù shàngbān ma", "明天 · 上班 · 吗"],
+          ["Hôm nay tôi đi bệnh viện khám bệnh.", "今天我去医院看病", "Jīntiān wǒ qù yīyuàn kànbìng", "今天 · 医院 · 看病"],
+          ["Năm sau tôi muốn đi Bắc Kinh du lịch.", "明年我想去北京旅游", "Míngnián wǒ xiǎng qù Běijīng lǚyóu", "明年 · 想 · 北京 · 旅游"],
+          ["Năm trước tôi đi Việt Nam chơi.", "去年我去越南玩", "Qùnián wǒ qù Yuènán wán", "去年 · 越南 · 玩"],
+          ["Bây giờ tôi hỏi bạn, bạn trả lời.", "现在我问你你回答", "Xiànzài wǒ wèn nǐ nǐ huídá", "现在 · 问 · 回答"],
+          ["Hôm nay tôi ở công viên chơi.", "今天我在公园玩", "Jīntiān wǒ zài gōngyuán wán", "今天 · 在 · 公园 · 玩"],
+          ["Tôi muốn học tiếng Anh và tiếng Nhật.", "我想学习英语和日语", "Wǒ xiǎng xuéxí Yīngyǔ hé Rìyǔ", "想 · 学习 · 英语 · 日语"],
+          ["Tôi làm việc ở công ty Thái Nguyên.", "我在太原公司上班", "Wǒ zài Tàiyuán gōngsī shàngbān", "在 · 太原 · 公司 · 上班"],
+          ["Năm nay tôi ở Hà Nội học tiếng Pháp.", "今年我在河内学习法语", "Jīnnián wǒ zài Hénèi xuéxí Fǎyǔ", "今年 · 河内 · 学习 · 法语"],
+          ["Ngày mai gặp ở công ty nhé.", "明天在公司见", "Míngtiān zài gōngsī jiàn", "明天 · 公司 · 见"],
+          ["Bây giờ tôi đi kho lĩnh linh kiện.", "现在我去仓库领零件", "Xiànzài wǒ qù cāngkù lǐng língjiàn", "现在 · 仓库 · 领 · 零件"]
         ]
       }
     ];
@@ -574,9 +728,11 @@
     const tabAzotaBtn = document.getElementById("tabAzotaBtn");
     const tabTypingBtn = document.getElementById("tabTypingBtn");
     const tabDictationBtn = document.getElementById("tabDictationBtn");
+    const tabWritingBtn = document.getElementById("tabWritingBtn");
     const azotaView = document.getElementById("azotaView");
     const typingView = document.getElementById("typingView");
     const dictationView = document.getElementById("dictationView");
+    const writingView = document.getElementById("writingView");
     const menuToggleBtn = document.getElementById("menuToggleBtn");
     const openAddModalBtn = document.getElementById("openAddModalBtn");
 
@@ -590,6 +746,8 @@
       typingView.classList.toggle("flex", mode === "typing");
       dictationView.classList.toggle("hidden", mode !== "dictation");
       dictationView.classList.toggle("flex", mode === "dictation");
+      writingView.classList.toggle("hidden", mode !== "writing");
+      writingView.classList.toggle("flex", mode === "writing");
 
       menuToggleBtn.classList.toggle("invisible", mode !== "azota");
       openAddModalBtn.classList.toggle("hidden", mode !== "azota");
@@ -597,11 +755,13 @@
       tabAzotaBtn.className = mode === "azota" ? activeCls : idleCls;
       tabTypingBtn.className = mode === "typing" ? activeCls : idleCls;
       tabDictationBtn.className = mode === "dictation" ? activeCls : idleCls;
+      tabWritingBtn.className = mode === "writing" ? activeCls : idleCls;
     }
 
     tabAzotaBtn.addEventListener("click", () => switchMode("azota"));
     tabTypingBtn.addEventListener("click", () => switchMode("typing"));
     tabDictationBtn.addEventListener("click", () => switchMode("dictation"));
+    tabWritingBtn.addEventListener("click", () => switchMode("writing"));
 
     // -------------------------------------------------------------------------
     // BUILT-IN LESSON QUIZ ENGINE (NO AZOTA / NO VIP NEEDED)
@@ -635,6 +795,7 @@
     let quizAnswers = {};        // qIndex -> chosenIndex
     let quizCurrentIdx = 0;
     let quizSubmitted = false;
+    let quizHintVisible = false;
 
     const sidebar = document.getElementById("sidebar");
     const sidebarBackdrop = document.getElementById("sidebarBackdrop");
@@ -717,7 +878,7 @@
       for (const t of types) {
         const order = shuffleArr(words.map((_, idx) => idx));
         for (const wIdx of order) {
-          const [hanzi, pinyin, meaning] = words[wIdx];
+          const [hanzi, pinyin, meaning, hint = ""] = words[wIdx];
           const others = shuffleArr(words.map((_, idx) => idx).filter(i => i !== wIdx)).slice(0, 3);
 
           let prompt = "";
@@ -752,6 +913,7 @@
             hanzi,
             pinyin,
             meaning,
+            hint,
             prompt,
             sub,
             options,
@@ -769,6 +931,7 @@
       quizAnswers = {};
       quizCurrentIdx = 0;
       quizSubmitted = false;
+      quizHintVisible = false;
       renderQuiz();
     }
 
@@ -837,7 +1000,13 @@
             <div class="flex items-center justify-center gap-2">
               <span class="text-3xl sm:text-4xl font-bold text-[#0F2744]">${q.prompt}</span>
               ${q.type !== "vi_han" ? `<button type="button" data-qspeak="${q.hanzi.replace(/"/g, "&quot;")}" class="p-2 rounded-full bg-cyan-50 hover:bg-cyan-100 text-[#074f6e] transition" title="Nghe phát âm">🔊</button>` : ""}
+              ${q.hint && !isAnswered ? `<button type="button" id="qHintToggleBtn" class="px-2.5 py-1 rounded-full bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-medium transition">💡 Gợi ý nhớ</button>` : ""}
             </div>
+            ${q.hint && quizHintVisible && !isAnswered ? `
+              <div class="max-w-lg mx-auto mt-2 px-3.5 py-2 rounded-xl bg-amber-50/90 border border-amber-200 text-xs sm:text-sm text-amber-950">
+                ${q.type === "vi_han" ? "💡 Gợi ý hình ảnh: " + q.hint.split(" ")[0] : q.hint}
+              </div>
+            ` : ""}
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-2xl w-full mx-auto">
@@ -863,12 +1032,15 @@
           </div>
 
           ${isAnswered ? `
-            <div class="max-w-2xl w-full mx-auto rounded-xl p-3.5 text-center text-sm ${
+            <div class="max-w-2xl w-full mx-auto rounded-xl p-3.5 text-center text-sm space-y-1 ${
               chosen === q.correctIdx ? "bg-emerald-50 text-emerald-900 border border-emerald-200" : "bg-rose-50 text-rose-900 border border-rose-200"
             }">
-              <span class="font-bold">${chosen === q.correctIdx ? "✅ Chính xác!" : "❌ Chưa đúng!"}</span>
-              <span class="ml-1">${q.hanzi} (${q.pinyin}) — ${q.meaning}</span>
-              <button type="button" data-qspeak="${q.hanzi.replace(/"/g, "&quot;")}" class="ml-2 px-2 py-0.5 rounded bg-white/80 text-xs font-medium border border-slate-200 hover:bg-white">🔊 Nghe</button>
+              <div>
+                <span class="font-bold">${chosen === q.correctIdx ? "✅ Chính xác!" : "❌ Chưa đúng!"}</span>
+                <span class="ml-1">${q.hanzi} (${q.pinyin}) — ${q.meaning}</span>
+                <button type="button" data-qspeak="${q.hanzi.replace(/"/g, "&quot;")}" class="ml-2 px-2 py-0.5 rounded bg-white/80 text-xs font-medium border border-slate-200 hover:bg-white">🔊 Nghe</button>
+              </div>
+              ${q.hint ? `<div class="text-xs opacity-90 pt-1">${q.hint}</div>` : ""}
             </div>
           ` : ""}
 
@@ -1054,6 +1226,11 @@
         speakChinese(spk.dataset.qspeak, 0.9);
         return;
       }
+      if (e.target.closest("#qHintToggleBtn")) {
+        quizHintVisible = !quizHintVisible;
+        renderQuiz();
+        return;
+      }
       const optBtn = e.target.closest("button[data-qopt]");
       if (optBtn) {
         quizAnswers[quizCurrentIdx] = Number(optBtn.dataset.qopt);
@@ -1062,9 +1239,11 @@
       }
       if (e.target.closest("#qPrevBtn") && quizCurrentIdx > 0) {
         quizCurrentIdx--;
+        quizHintVisible = false;
         renderQuiz();
       } else if (e.target.closest("#qNextBtn") && quizCurrentIdx + 1 < quizQuestions.length) {
         quizCurrentIdx++;
+        quizHintVisible = false;
         renderQuiz();
       }
     });
@@ -1707,12 +1886,229 @@
       }`;
     });
 
+    // -------------------------------------------------------------------------
+    // SENTENCE WRITING PRACTICE LOGIC
+    // -------------------------------------------------------------------------
+    const writingLessonSelect = document.getElementById("writingLessonSelect");
+    const writingShuffleBtn = document.getElementById("writingShuffleBtn");
+    const writingToggleHintBtn = document.getElementById("writingToggleHintBtn");
+    const writingToggleModeBtn = document.getElementById("writingToggleModeBtn");
+    const writingScoreText = document.getElementById("writingScoreText");
+    const writingSingleCard = document.getElementById("writingSingleCard");
+    const writingListArea = document.getElementById("writingListArea");
+    const writingIndexLabel = document.getElementById("writingIndexLabel");
+    const writingWordCountLabel = document.getElementById("writingWordCountLabel");
+    const writingViPrompt = document.getElementById("writingViPrompt");
+    const writingHintText = document.getElementById("writingHintText");
+    const writingInput = document.getElementById("writingInput");
+    const writingCheckBtn = document.getElementById("writingCheckBtn");
+    const writingSpeakBtn = document.getElementById("writingSpeakBtn");
+    const writingPrevBtn = document.getElementById("writingPrevBtn");
+    const writingNextBtn = document.getElementById("writingNextBtn");
+    const writingFeedback = document.getElementById("writingFeedback");
+
+    writingLessonSelect.innerHTML = WRITING_LESSONS.map((l, idx) =>
+      `<option value="${idx}">${l.title}</option>`
+    ).join("");
+
+    let writingList = [...WRITING_LESSONS[0].sentences];
+    let writingIdx = 0;
+    let writingShowHint = false;
+    let writingListView = false;
+    let writingChecked = false;
+    let writingResults = {}; // idx -> boolean
+    let writingTypedMap = {}; // idx -> string
+
+    function stripZhPunct(s) {
+      return (s || "").replace(/[\s。，？！、；：“”‘’.,?!;:'"()（）]/g, "").trim();
+    }
+
+    function updateWritingScore() {
+      const done = Object.keys(writingResults).length;
+      const right = Object.values(writingResults).filter(Boolean).length;
+      writingScoreText.textContent = `Đúng: ${right} / ${done || writingList.length}`;
+    }
+
+    function renderWritingCard() {
+      updateWritingScore();
+      const item = writingList[writingIdx];
+      if (!item) return;
+      const [vi, zh, py, hint] = item;
+
+      writingIndexLabel.textContent = `Câu ${writingIdx + 1} / ${writingList.length}`;
+      writingWordCountLabel.textContent = `${zh.length} chữ Hán`;
+      writingViPrompt.textContent = vi;
+      writingHintText.textContent = `Từ khóa gợi ý: ${hint}`;
+      writingHintText.classList.toggle("hidden", !writingShowHint);
+
+      writingToggleHintBtn.className = writingShowHint
+        ? "px-3 py-1.5 rounded-lg border text-xs font-medium transition bg-[#0F2744] text-amber-200 border-[#0F2744]"
+        : "px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-medium text-slate-700 hover:bg-slate-50 transition";
+
+      writingInput.value = writingTypedMap[writingIdx] || "";
+      writingChecked = false;
+      writingFeedback.classList.add("hidden");
+    }
+
+    function checkWritingSingle() {
+      const item = writingList[writingIdx];
+      if (!item) return;
+      const [vi, zh, py] = item;
+      const typed = writingInput.value.trim();
+      if (!typed) {
+        writingInput.focus();
+        return;
+      }
+
+      writingTypedMap[writingIdx] = typed;
+      const isOk = stripZhPunct(typed) === stripZhPunct(zh);
+      writingResults[writingIdx] = isOk;
+      writingChecked = true;
+      updateWritingScore();
+
+      writingFeedback.classList.remove("hidden");
+      if (isOk) {
+        writingFeedback.className = "max-w-xl mx-auto rounded-xl p-4 border text-center space-y-1 bg-emerald-50 border-emerald-300 text-emerald-900";
+        writingFeedback.innerHTML = `
+          <div class="font-bold text-base">✅ Chuẩn cmnr!</div>
+          <div class="text-base font-semibold">${zh}</div>
+          <div class="text-xs text-emerald-700">${py}</div>
+        `;
+      } else {
+        writingFeedback.className = "max-w-xl mx-auto rounded-xl p-4 border text-center space-y-1 bg-rose-50 border-rose-300 text-rose-900";
+        writingFeedback.innerHTML = `
+          <div class="font-bold text-base">❌ Còn non lắm!</div>
+          <div class="text-sm">Đáp án gợi ý: <span class="font-bold text-base">${zh}</span></div>
+          <div class="text-xs text-rose-700">${py}</div>
+        `;
+      }
+    }
+
+    function renderWritingList() {
+      updateWritingScore();
+      writingListArea.innerHTML = writingList.map((item, idx) => {
+        const [vi, zh, py, hint] = item;
+        const val = writingTypedMap[idx] || "";
+        const res = writingResults[idx];
+        const borderCls = res === true ? "border-emerald-400 bg-emerald-50/40" : res === false ? "border-rose-300 bg-rose-50/35" : "border-[#E5E2D9] bg-white";
+        return `
+          <div class="rounded-xl border p-4 space-y-2.5 shadow-sm ${borderCls}">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="font-semibold text-sm sm:text-base text-[#0F2744]">Câu ${idx + 1}. ${vi}</div>
+              <button type="button" data-wspeak="${zh.replace(/"/g, "&quot;")}" class="px-2.5 py-1 rounded-lg bg-cyan-50 text-[#074f6e] text-xs font-medium hover:bg-cyan-100">🔊 Nghe</button>
+            </div>
+            ${writingShowHint ? `<div class="text-xs text-[#074f6e]">💡 ${hint}</div>` : ""}
+            <div class="flex flex-wrap gap-2">
+              <input type="text" data-widx="${idx}" value="${val.replace(/"/g, "&quot;")}" placeholder="Gõ câu tiếng Trung..."
+                class="flex-1 min-w-[220px] px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#074f6e] bg-white" />
+              <button type="button" data-wcheck="${idx}" class="px-4 py-2 rounded-lg bg-[#0F2744] text-white text-xs sm:text-sm font-semibold hover:bg-[#15355B]">Kiểm tra</button>
+            </div>
+            ${res !== undefined ? `
+              <div class="text-xs sm:text-sm ${res ? "text-emerald-800" : "text-rose-800"}">
+                <span class="font-bold">${res ? "✅ Chuẩn cmnr!" : "❌ Còn non lắm!"}</span>
+                <span class="ml-1">Đáp án: <b>${zh}</b> (${py})</span>
+              </div>
+            ` : ""}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderWriting() {
+      writingSingleCard.classList.toggle("hidden", writingListView);
+      writingListArea.classList.toggle("hidden", !writingListView);
+      writingListArea.classList.toggle("flex", writingListView);
+      writingToggleModeBtn.textContent = writingListView ? "🎯 Xem từng câu" : "📋 Xem toàn bộ danh sách";
+      if (writingListView) renderWritingList();
+      else renderWritingCard();
+    }
+
+    writingLessonSelect.addEventListener("change", () => {
+      const idx = Number(writingLessonSelect.value);
+      writingList = [...WRITING_LESSONS[idx].sentences];
+      writingIdx = 0;
+      writingResults = {};
+      writingTypedMap = {};
+      renderWriting();
+    });
+
+    writingShuffleBtn.addEventListener("click", () => {
+      writingList = shuffleArr(writingList);
+      writingIdx = 0;
+      writingResults = {};
+      writingTypedMap = {};
+      renderWriting();
+    });
+
+    writingToggleHintBtn.addEventListener("click", () => {
+      writingShowHint = !writingShowHint;
+      renderWriting();
+    });
+
+    writingToggleModeBtn.addEventListener("click", () => {
+      writingListView = !writingListView;
+      renderWriting();
+    });
+
+    writingCheckBtn.addEventListener("click", checkWritingSingle);
+
+    writingSpeakBtn.addEventListener("click", () => {
+      const item = writingList[writingIdx];
+      if (item) speakChinese(item[1], 0.85);
+    });
+
+    writingPrevBtn.addEventListener("click", () => {
+      if (writingIdx > 0) {
+        writingIdx--;
+        renderWritingCard();
+      }
+    });
+
+    writingNextBtn.addEventListener("click", () => {
+      if (writingIdx + 1 < writingList.length) {
+        writingIdx++;
+        renderWritingCard();
+      }
+    });
+
+    writingInput.addEventListener("keydown", (e) => {
+      if (e.key !== "Enter" || e.isComposing) return;
+      e.preventDefault();
+      if (!writingChecked) {
+        checkWritingSingle();
+      } else if (writingIdx + 1 < writingList.length) {
+        writingIdx++;
+        renderWritingCard();
+        writingInput.focus();
+      }
+    });
+
+    writingListArea.addEventListener("click", (e) => {
+      const spk = e.target.closest("button[data-wspeak]");
+      if (spk) {
+        speakChinese(spk.dataset.wspeak, 0.85);
+        return;
+      }
+      const chk = e.target.closest("button[data-wcheck]");
+      if (chk) {
+        const idx = Number(chk.dataset.wcheck);
+        const inp = writingListArea.querySelector(`input[data-widx="${idx}"]`);
+        if (!inp) return;
+        const typed = inp.value.trim();
+        if (!typed) return;
+        writingTypedMap[idx] = typed;
+        writingResults[idx] = stripZhPunct(typed) === stripZhPunct(writingList[idx][1]);
+        renderWritingList();
+      }
+    });
+
     // Init
     renderFilters();
     renderLessons();
     selectLesson(activeId);
     renderTypingTable();
     renderDictCard();
+    renderWriting();
   </script>
 </body>
 </html>
